@@ -1,0 +1,38 @@
+export default function Navbar() {
+    return (
+        <header className="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-gray-200 bg-white px-10 py-4">
+            <div className="flex items-center gap-8">
+                <div className="flex items-center gap-3 text-slate-800">
+                    <span className="material-symbols-outlined text-3xl text-blue-600">store</span>
+                    <h2 className="text-slate-800 text-xl font-bold leading-tight tracking-[-0.015em]">Mobiversite</h2>
+                </div>
+                <div className="hidden md:flex items-center gap-8">
+                    <a className="text-slate-600 text-sm font-medium leading-normal hover:text-blue-600 transition-colors" href="#">New Arrivals</a>
+                    <a className="text-slate-600 text-sm font-medium leading-normal hover:text-blue-600 transition-colors" href="#">Featured</a>
+                    <a className="text-slate-600 text-sm font-medium leading-normal hover:text-blue-600 transition-colors" href="#">Sale</a>
+                    <a className="text-slate-600 text-sm font-medium leading-normal hover:text-blue-600 transition-colors" href="#">Accessories</a>
+                </div>                
+            </div>
+            <div className="flex items-center gap-4">
+                <div className="hidden lg:flex">
+                    <label className="relative">
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                            <span className="material-symbols-outlined">search</span>
+                        </span>
+                        <input className="form-input w-full min-w-0 flex-1 resize-none overflow-hidden rounded-md text-slate-800 bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 border-none h-10 placeholder:text-gray-400 pl-10 pr-4 text-sm font-normal leading-normal" placeholder="Search products..." defaultValue="" />
+                    </label>
+                </div>
+                <div className="flex items-center gap-2">
+                    <button className="flex h-10 w-10 items-center justify-center rounded-md bg-gray-100 text-slate-600 hover:bg-gray-200 transition-colors">
+                        <span className="material-symbols-outlined text-xl">favorite_border</span>
+                    </button>
+                    <button className="flex h-10 w-10 items-center justify-center rounded-md bg-gray-100 text-slate-600 hover:bg-gray-200 transition-colors relative">
+                        <span className="material-symbols-outlined text-xl">shopping_bag</span>
+                        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">2</span>
+                    </button>
+                </div>
+                <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDS4IEFm2dWHMr5gJEjU5BmKsmMMd-K0X5eHj6OPAQPjIUAUI_DYU5Sm2w1YMmbxMog6MTtMriwIeo-yzHj183hCHxtVz_DnAq6HGwOfrK0cbyZIfswsfQ5q908_KRz7sGjHiVXK7D711XswPi8jg_nHJDeCBFspl1tfpnwRbrzSQafw_UtK3oC8ClNwPVj7TUq3vq5VHwcRqRFc6UhTzAYKTKFsE3NNeFdGynQ6F3TD_dnHrkw3xM81MeJB5TlGcl-tBKTYWt6nrw")'}}></div>
+            </div>
+        </header>
+    );
+}
