@@ -19,10 +19,10 @@ export default function RootLayout({ children }) {
       <body
         className={`${quicksand.className} antialiased`}
       >
-        <Navbar />
-        <div className="bg-gray-50">
+        <main className="bg-gray-50">
+          <Navbar />
           {children}
-        </div>
+        </main>
       </body>
     </html>
   );
