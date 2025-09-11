@@ -1,8 +1,34 @@
-import Button from "@/components/ui/Button";
-import Link from "@/components/ui/Link";
-import Input from "@/components/ui/Input";
+'use client'
+
+import { useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { useAuth } from '@/contexts/AuthContext'
+import { handleLogin } from '@/app/auth/client-actions'
+import Button from "@/components/ui/Button"
+import Link from "@/components/ui/Link"
+import Input from "@/components/ui/Input"
 
 export default function Login() {
+    const [pending, setPending] = useState(false)
+    const { isAuthenticated } = useAuth()
+    const router = useRouter()
+
+    useEffect(() => {
+        if (isAuthenticated) {
+            const redirect = '/'
+            router.push(redirect)
+        }
+    }, [isAuthenticated, router])
+
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+        setPending(true)
+        
+        const formData = new FormData(e.target)
+        await handleLogin(formData)
+        
+        setPending(false)
+    }
 
     return (
         <div className="mx-auto flex min-w-7xl flex-col items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
@@ -12,8 +38,15 @@ export default function Login() {
                         Login to your account
                     </h2>
                 </div>
-                <form action="#" className="mt-8 space-y-6" method="POST">
-                    <input name="remember" type="hidden" value="true" />
+
+                <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+                    {/* Hidden redirect field */}
+                    <input 
+                        type="hidden" 
+                        name="redirect" 
+                        value={'/'} 
+                    />
+                    
                     <div className="rounded-md shadow-sm -space-y-px">
                         <Input
                             type="email"
@@ -43,8 +76,13 @@ export default function Login() {
                         />
                     </div>
                     <div>
-                        <Button type="submit" variant="primary" size="full">
-                            Login
+                        <Button 
+                            type="submit" 
+                            variant="primary" 
+                            size="full"
+                            disabled={pending}
+                        >
+                            {pending ? 'Logging in...' : 'Login'}
                         </Button>
                     </div>
                 </form>
@@ -57,5 +95,5 @@ export default function Login() {
                 </div>
             </div>
         </div>
-    );
+    )
 }

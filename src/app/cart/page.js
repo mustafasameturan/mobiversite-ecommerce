@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Button from '@/components/ui/Button';
 import QuantityInput from '@/components/ui/QuantityInput';
 import { useState } from 'react';
+import toast from 'react-hot-toast';
 
 export default function Cart() {
     const [cartItems, setCartItems] = useState([
@@ -19,10 +20,26 @@ export default function Cart() {
                 item.id === itemId ? { ...item, quantity: newQuantity } : item
             )
         );
+        
+        const item = cartItems.find(item => item.id === itemId);
+        if (item) {
+            toast.success(`Updated quantity for ${item.name}`, {
+                icon: '🛒',
+                duration: 2000
+            });
+        }
     };
 
     const handleRemoveItem = (itemId) => {
+        const item = cartItems.find(item => item.id === itemId);
         setCartItems(items => items.filter(item => item.id !== itemId));
+        
+        if (item) {
+            toast.success(`${item.name} removed from cart`, {
+                icon: '🗑️',
+                duration: 3000
+            });
+        }
     };
 
     const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);

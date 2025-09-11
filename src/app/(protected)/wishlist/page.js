@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Button from '@/components/ui/Button';
 import { useState } from 'react';
+import toast from 'react-hot-toast';
 
 export default function Wishlist() {
     const [wishlistItems, setWishlistItems] = useState([
@@ -38,14 +39,41 @@ export default function Wishlist() {
     ]);
 
     const handleRemoveFromWishlist = (itemId) => {
+        const item = wishlistItems.find(item => item.id === itemId);
         setWishlistItems(items => items.filter(item => item.id !== itemId));
+        
+        if (item) {
+            toast.success(`${item.name} removed from wishlist`, {
+                icon: '💔',
+                duration: 3000
+            });
+        }
     };
 
     const handleAddToCart = (itemId) => {
-        console.log('Adding item to cart:', itemId);
+        const item = wishlistItems.find(item => item.id === itemId);
+        
+        if (item) {
+            // Simulate adding to cart
+            toast.promise(
+                new Promise((resolve) => setTimeout(resolve, 1000)),
+                {
+                    loading: `Adding ${item.name} to cart...`,
+                    success: `${item.name} added to cart!`,
+                    error: 'Failed to add item to cart'
+                },
+                {
+                    success: {
+                        icon: '🛒',
+                        duration: 3000
+                    }
+                }
+            );
+        }
     };
 
     const handleToggleWishlist = (itemId) => {
+        const item = wishlistItems.find(item => item.id === itemId);
         setWishlistItems(items => 
             items.map(item => 
                 item.id === itemId 
@@ -53,6 +81,20 @@ export default function Wishlist() {
                     : item
             )
         );
+        
+        if (item) {
+            if (item.isWishlisted) {
+                toast.success(`${item.name} removed from wishlist`, {
+                    icon: '💔',
+                    duration: 2500
+                });
+            } else {
+                toast.success(`${item.name} added to wishlist`, {
+                    icon: '❤️',
+                    duration: 2500
+                });
+            }
+        }
     };
 
     return (

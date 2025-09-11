@@ -1,8 +1,34 @@
-import Button from "@/components/ui/Button";
-import Input from "@/components/ui/Input";
-import Link from "@/components/ui/Link";
+'use client'
+
+import { useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { useAuth } from '@/contexts/AuthContext'
+import { handleRegister } from '@/app/auth/client-actions'
+import Button from "@/components/ui/Button"
+import Input from "@/components/ui/Input"
+import Link from "@/components/ui/Link"
 
 export default function Register() {
+    const [pending, setPending] = useState(false)
+    const { isAuthenticated } = useAuth()
+    const router = useRouter()
+
+    useEffect(() => {
+        if (isAuthenticated) {
+            router.push('/')
+        }
+    }, [isAuthenticated, router])
+
+    const handleSubmit = async (e) => {
+        e.preventDefault()
+        setPending(true)
+        
+        const formData = new FormData(e.target)
+        await handleRegister(formData)
+        
+        setPending(false)
+    }
+
     return (
         <div className="mx-auto flex min-w-7xl flex-col items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
             <div className="w-full max-w-md space-y-8">
@@ -12,7 +38,8 @@ export default function Register() {
                         Join Mobiversite and start your modern e-commerce journey
                     </p>
                 </div>
-                <form action="#" className="mt-8 space-y-6" method="POST">
+
+                <form onSubmit={handleSubmit} className="mt-8 space-y-6">
                     <div className="rounded-md shadow-sm -space-y-px">
                         <Input
                             type="text"
@@ -55,7 +82,7 @@ export default function Register() {
                         <Input
                             type="password"
                             id="confirm-password"
-                            name="confirm-password"
+                            name="confirmPassword"
                             placeholder="Confirm your password"
                             autoComplete="new-password"
                             variant="form"
@@ -67,8 +94,13 @@ export default function Register() {
                         />
                     </div>
                     <div>
-                        <Button type="submit" variant="primary" size="full">
-                            Register
+                        <Button 
+                            type="submit" 
+                            variant="primary" 
+                            size="full"
+                            disabled={pending}
+                        >
+                            {pending ? 'Creating account...' : 'Register'}
                         </Button>
                     </div>
                 </form>
@@ -80,5 +112,5 @@ export default function Register() {
                 </p>
             </div>
         </div>
-    );
+    )
 }

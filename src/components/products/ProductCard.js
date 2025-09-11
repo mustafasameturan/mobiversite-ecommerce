@@ -2,6 +2,7 @@ import Image from "next/image";
 import Button from "@/components/ui/Button";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 export default function ProductCard() {
     const router = useRouter();
@@ -9,6 +10,35 @@ export default function ProductCard() {
 
     const handleToggleWishlist = () => {
         setIsWishlisted(!isWishlisted);
+        
+        if (!isWishlisted) {
+            toast.success('TechGear X500 added to wishlist', {
+                icon: '❤️',
+                duration: 2500
+            });
+        } else {
+            toast.success('TechGear X500 removed from wishlist', {
+                icon: '💔',
+                duration: 2500
+            });
+        }
+    };
+
+    const handleAddToCart = () => {
+        toast.promise(
+            new Promise((resolve) => setTimeout(resolve, 1000)),
+            {
+                loading: 'Adding TechGear X500 to cart...',
+                success: 'TechGear X500 added to cart!',
+                error: 'Failed to add item to cart'
+            },
+            {
+                success: {
+                    icon: '🛒',
+                    duration: 3000
+                }
+            }
+        );
     };
 
     return (
@@ -38,7 +68,7 @@ export default function ProductCard() {
                 />
                 <div className="absolute inset-0 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 rounded-md"></div>
                 <div className="absolute inset-0 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <Button type="button" variant="primary" size='sm'>Add to Cart</Button>
+                    <Button type="button" variant="primary" size='sm' onClick={handleAddToCart}>Add to Cart</Button>
                     <Button type="button" variant="squareWhite" size="square" onClick={() => router.push('/products/12')}>
                         <span className="material-symbols-outlined text-lg">visibility</span>
                     </Button>

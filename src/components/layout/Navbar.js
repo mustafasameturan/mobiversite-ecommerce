@@ -6,10 +6,12 @@ import Dropdown from "@/components/ui/Dropdown";
 import NextLink from 'next/link';
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function Navbar() {
     const router = useRouter();
     const [selectedProfileOption, setSelectedProfileOption] = useState('');
+    const { logout, isAuthenticated } = useAuth();
 
     const profileOptions = [
         { value: 'orders', label: 'Order History', icon: 'receipt_long' },
@@ -18,14 +20,12 @@ export default function Navbar() {
         { value: 'logout', label: 'Logout', icon: 'logout', danger: true }
     ];
 
-    const handleProfileSelect = (value) => {
+    const handleProfileSelect = async (value) => {
         if (value === 'logout') {
-            console.log('Logout clicked');
-            // Logout logic burada implementasyon edilecek
+            await logout();
         } else {
             router.push(`/profile?tab=${value}`);
         }
-        // Selection'ı sıfırla
         setTimeout(() => setSelectedProfileOption(''), 100);
     };
 
@@ -52,28 +52,43 @@ export default function Navbar() {
                         <input className="form-input w-full min-w-0 flex-1 resize-none overflow-hidden rounded-md text-slate-800 bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 border-none h-10 placeholder:text-gray-400 pl-10 pr-4 text-sm font-normal leading-normal" placeholder="Search products..." defaultValue="" />
                     </label>
                 </div>
-                <div className="flex items-center gap-2">
-                    <Button type="button" variant="squareGray" size="square" className="transition-colors relative" onClick={() => router.push('/wishlist')}>
-                        <span className="material-symbols-outlined text-xl">favorite_border</span>
-                    </Button>
-                    <Button type="button" variant="squareGray" size="square" className="transition-colors relative" onClick={() => router.push('/cart')}>
-                        <span className="material-symbols-outlined text-xl">shopping_bag</span>
-                        <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">2</span>
-                    </Button>
-                </div>
-                <Dropdown
-                    options={profileOptions}
-                    selectedValue={selectedProfileOption}
-                    onSelect={handleProfileSelect}
-                    showIcons={true}
-                    menuPosition="right"
-                    buttonContent={
-                        <div 
-                            className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 transition-all" 
-                            style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDS4IEFm2dWHMr5gJEjU5BmKsmMMd-K0X5eHj6OPAQPjIUAUI_DYU5Sm2w1YMmbxMog6MTtMriwIeo-yzHj183hCHxtVz_DnAq6HGwOfrK0cbyZIfswsfQ5q908_KRz7sGjHiVXK7D711XswPi8jg_nHJDeCBFspl1tfpnwRbrzSQafw_UtK3oC8ClNwPVj7TUq3vq5VHwcRqRFc6UhTzAYKTKFsE3NNeFdGynQ6F3TD_dnHrkw3xM81MeJB5TlGcl-tBKTYWt6nrw")'}}
+                {isAuthenticated ? (
+                    <>
+                        <div className="flex items-center gap-2">
+                            <Button type="button" variant="squareGray" size="square" className="transition-colors relative" onClick={() => router.push('/wishlist')}>
+                                <span className="material-symbols-outlined text-xl">favorite_border</span>
+                            </Button>
+                            <Button type="button" variant="squareGray" size="square" className="transition-colors relative" onClick={() => router.push('/cart')}>
+                                <span className="material-symbols-outlined text-xl">shopping_bag</span>
+                                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">2</span>
+                            </Button>
+                        </div>
+                        <Dropdown
+                            options={profileOptions}
+                            selectedValue={selectedProfileOption}
+                            onSelect={handleProfileSelect}
+                            showIcons={true}
+                            menuPosition="right"
+                            buttonContent={
+                                <div 
+                                    className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 transition-all" 
+                                    style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDS4IEFm2dWHMr5gJEjU5BmKsmMMd-K0X5eHj6OPAQPjIUAUI_DYU5Sm2w1YMmbxMog6MTtMriwIeo-yzHj183hCHxtVz_DnAq6HGwOfrK0cbyZIfswsfQ5q908_KRz7sGjHiVXK7D711XswPi8jg_nHJDeCBFspl1tfpnwRbrzSQafw_UtK3oC8ClNwPVj7TUq3vq5VHwcRqRFc6UhTzAYKTKFsE3NNeFdGynQ6F3TD_dnHrkw3xM81MeJB5TlGcl-tBKTYWt6nrw")'}}
+                                />
+                            }
                         />
-                    }
-                />
+                    </>
+                ) : (
+                    <div className="flex items-center gap-3">
+                        <Button 
+                            type="button" 
+                            variant="primary" 
+                            size="small"
+                            onClick={() => router.push('/auth/login')}
+                        >
+                            Login
+                        </Button>
+                    </div>
+                )}
             </div>
         </header>
     );
