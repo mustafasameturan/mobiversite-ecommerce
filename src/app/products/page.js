@@ -33,7 +33,7 @@ const Products = () => {
 
     return (
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-            <aside className="lg:col-span-1 bg-white p-6 rounded-lg shadow-sm sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto">
+            <aside className="lg:col-span-1 bg-white p-6 rounded-lg shadow-sm sticky top-24 max-h-[calc(100vh-18rem)] overflow-y-auto">
                 <h3 className="text-slate-800 text-xl font-bold leading-tight tracking-tight mb-6">Filters</h3>
                 <div className="space-y-6">
                     <Dropdown
@@ -90,22 +90,7 @@ const Products = () => {
                     <ProductCard />
                     <ProductCard />
                     <ProductCard />
-                </div>
-                <div className="flex items-center justify-center p-8">
-                    <nav aria-label="Pagination" className="flex items-center gap-2">
-                        <Link className="flex h-10 w-10 items-center justify-center rounded-md text-slate-500 hover:bg-gray-200 transition-colors" href="#">
-                            <span className="material-symbols-outlined"> chevron_left </span>
-                        </Link>
-                        <Link aria-current="page" className="flex h-10 w-10 items-center justify-center rounded-md text-sm font-bold bg-blue-600 text-white" href="#">1</Link>
-                        <Link className="flex h-10 w-10 items-center justify-center rounded-md text-sm font-medium text-slate-600 hover:bg-gray-200 transition-colors" href="#">2</Link>
-                        <Link className="flex h-10 w-10 items-center justify-center rounded-md text-sm font-medium text-slate-600 hover:bg-gray-200 transition-colors" href="#">3</Link>
-                        <span className="text-slate-500">...</span>
-                        <Link className="flex h-10 w-10 items-center justify-center rounded-md text-sm font-medium text-slate-600 hover:bg-gray-200 transition-colors" href="#">8</Link>
-                        <Link className="flex h-10 w-10 items-center justify-center rounded-md text-slate-500 hover:bg-gray-200 transition-colors" href="#">
-                            <span className="material-symbols-outlined"> chevron_right </span>
-                        </Link>
-                    </nav>
-                </div>
+                </div>            
             </div>
         </div>
     );

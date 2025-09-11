@@ -44,7 +44,6 @@ export default function ProductDetail({ params }) {
                         onChange={handleQuantityChange}
                         min={1}
                         max={10}
-                        label="Quantity:"
                     />
                     <div className="flex flex-col sm:flex-row gap-3">
                         <Button 

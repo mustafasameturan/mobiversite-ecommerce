@@ -32,7 +32,7 @@ export default function ProductCard() {
                 <Image
                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcc8ujMDhJtVS2PSmO6agX5eSqdRmiGi5Dj3zp-W0X8tx0eJlbmfB2d0D4RDZ4ZW_b15nSUccJDAnOu_CNsS_5KFZFWMy-nS9lDlthROCbeg-VPXQyMBhqpivPrDKd2n19PCvoPNvTMDzT07_QfDJrPiUvwWjpQ_bZqI7fA75tgk9xrustA6uQHTSKvBSy6R550VtB3lcL3zKCDM71uzr2wQTHFoqQWZOUs75KsDjohys9SsqIBzqPpyyTPc2gOOCjhKsPBvXTcs4"
                     alt="TechGear X500"
-                    className="w-full aspect-square object-cover rounded-md"
+                    className="w-full aspect-square object-cover rounded-md group-hover:scale-105 transition-transform duration-300"
                     width="100"
                     height="100"
                 />

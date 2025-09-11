@@ -7,7 +7,7 @@ const QuantityInput = ({
     onChange, 
     min = 1, 
     max = 99, 
-    label = "Quantity:",
+    label,
     className = "" 
 }) => {
     const [quantity, setQuantity] = useState(value);
@@ -81,3 +81,5 @@ const QuantityInput = ({
 };
 
 export default QuantityInput;
+
+

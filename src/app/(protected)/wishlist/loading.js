@@ -1,7 +1,7 @@
-export default function Loading() {
+import Loading from "@/components/ui/Loading";
+
+export default function WishlistLoading() {
     return (
-        <div>
-            <h1>Wishlist</h1>
-        </div>
+        <Loading />
     );
 }

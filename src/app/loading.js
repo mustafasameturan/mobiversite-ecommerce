@@ -1,7 +1,7 @@
-export default function Loading() {
+import Loading from "@/components/ui/Loading";
+
+export default function HomeLoading() {
     return (
-        <div>
-            <h1>Loading...</h1>
-        </div>
+        <Loading />
     );
 }
