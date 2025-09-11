@@ -1,18 +1,13 @@
 'use client';
 
-import { useState } from 'react';
-
 const SizeFilter = ({ 
     sizes = ['S', 'M', 'L', 'XL'], 
     selectedSize, 
     onSizeChange,
     htmlFor = "size"
 }) => {
-    const [currentSize, setCurrentSize] = useState(selectedSize || null);
-
     const handleSizeClick = (size) => {
-        const newSize = currentSize === size ? null : size;
-        setCurrentSize(newSize);
+        const newSize = selectedSize === size ? null : size;
         if (onSizeChange) {
             onSizeChange(newSize);
         }
@@ -29,7 +24,7 @@ const SizeFilter = ({
                         key={size}
                         onClick={() => handleSizeClick(size)}
                         className={`px-3 py-1 text-sm border rounded-md transition-colors ${
-                            currentSize === size
+                            selectedSize === size
                                 ? 'bg-blue-600 text-white border-blue-600'
                                 : 'border-gray-300 text-gray-700 hover:border-blue-600 hover:text-blue-600'
                         }`}

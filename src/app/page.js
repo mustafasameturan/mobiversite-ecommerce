@@ -4,9 +4,12 @@ import Button from '@/components/ui/Button';
 import ProductCard from '@/components/products/ProductCard';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
+import { handleGetFeaturedProducts } from '@/app/products/client-actions';
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [featuredProducts, setFeaturedProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   const slides = [
     {
@@ -39,6 +42,19 @@ export default function Home() {
 
     return () => clearInterval(timer);
   }, [slides.length]);
+
+  useEffect(() => {
+    const fetchFeaturedProducts = async () => {
+      setLoading(true);
+      const result = await handleGetFeaturedProducts();
+      if (result.success) {
+        setFeaturedProducts(result.products);
+      }
+      setLoading(false);
+    };
+
+    fetchFeaturedProducts();
+  }, []);
 
   return (
     <div className="min-h-screen">
@@ -117,9 +133,28 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            <ProductCard />
-            <ProductCard />
-            <ProductCard />
+            {loading ? (
+              Array.from({ length: 3 }).map((_, index) => (
+                <div key={index} className="animate-pulse">
+                  <div className="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div className="h-64 bg-gray-200"></div>
+                    <div className="p-4">
+                      <div className="h-4 bg-gray-200 rounded mb-2"></div>
+                      <div className="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
+                      <div className="h-6 bg-gray-200 rounded w-1/2"></div>
+                    </div>
+                  </div>
+                </div>
+              ))
+            ) : featuredProducts.length > 0 ? (
+              featuredProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))
+            ) : (
+              <div className="col-span-full text-center py-8">
+                <p className="text-gray-500">No featured products available</p>
+              </div>
+            )}
           </div>
 
           <div className="text-center mt-12">

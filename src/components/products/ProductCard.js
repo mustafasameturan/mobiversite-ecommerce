@@ -1,23 +1,27 @@
-import Image from "next/image";
 import Button from "@/components/ui/Button";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
 
-export default function ProductCard() {
+export default function ProductCard({ product }) {
     const router = useRouter();
     const [isWishlisted, setIsWishlisted] = useState(false);
+
+    if (!product) {
+        return null;
+    }
 
     const handleToggleWishlist = () => {
         setIsWishlisted(!isWishlisted);
         
         if (!isWishlisted) {
-            toast.success('TechGear X500 added to wishlist', {
+            toast.success(`${product.title} added to wishlist`, {
                 icon: '❤️',
                 duration: 2500
             });
         } else {
-            toast.success('TechGear X500 removed from wishlist', {
+            toast.success(`${product.title} removed from wishlist`, {
                 icon: '💔',
                 duration: 2500
             });
@@ -28,8 +32,8 @@ export default function ProductCard() {
         toast.promise(
             new Promise((resolve) => setTimeout(resolve, 1000)),
             {
-                loading: 'Adding TechGear X500 to cart...',
-                success: 'TechGear X500 added to cart!',
+                loading: `Adding ${product.title} to cart...`,
+                success: `${product.title} added to cart!`,
                 error: 'Failed to add item to cart'
             },
             {
@@ -60,23 +64,34 @@ export default function ProductCard() {
             </div>
             <div className="relative">
                 <Image
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcc8ujMDhJtVS2PSmO6agX5eSqdRmiGi5Dj3zp-W0X8tx0eJlbmfB2d0D4RDZ4ZW_b15nSUccJDAnOu_CNsS_5KFZFWMy-nS9lDlthROCbeg-VPXQyMBhqpivPrDKd2n19PCvoPNvTMDzT07_QfDJrPiUvwWjpQ_bZqI7fA75tgk9xrustA6uQHTSKvBSy6R550VtB3lcL3zKCDM71uzr2wQTHFoqQWZOUs75KsDjohys9SsqIBzqPpyyTPc2gOOCjhKsPBvXTcs4"
-                    alt="TechGear X500"
+                    src={product.image}
+                    alt={product.title}
                     className="w-full aspect-square object-cover rounded-md group-hover:scale-105 transition-transform duration-300"
-                    width="100"
-                    height="100"
+                    width="300"
+                    height="300"
                 />
                 <div className="absolute inset-0 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 rounded-md"></div>
                 <div className="absolute inset-0 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <Button type="button" variant="primary" size='sm' onClick={handleAddToCart}>Add to Cart</Button>
-                    <Button type="button" variant="squareWhite" size="square" onClick={() => router.push('/products/12')}>
+                    <Button type="button" variant="squareWhite" size="square" onClick={() => router.push(`/products/${product.id}`)}>
                         <span className="material-symbols-outlined text-lg">visibility</span>
                     </Button>
                 </div>
             </div>
             <div className="pt-2">
-                <p className="text-slate-800 text-base font-medium leading-normal">TechGear X500</p>
-                <p className="text-blue-600 text-base font-semibold leading-normal">$79.99</p>
+                <p className="text-slate-800 text-base font-medium leading-normal truncate" title={product.title}>
+                    {product.title}
+                </p>
+                <p className="text-blue-600 text-base font-semibold leading-normal">
+                    ${product.price}
+                </p>
+                <div className="flex items-center gap-2 mt-1">
+                    <div className="flex items-center gap-1">
+                        <span className="material-symbols-outlined text-yellow-400 text-sm">star</span>
+                        <span className="text-gray-600 text-sm">{product.rating?.rate || 0}</span>
+                    </div>
+                    <span className="text-gray-400 text-sm">({product.rating?.count || 0})</span>
+                </div>
             </div>
         </div>
     );

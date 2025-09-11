@@ -2,7 +2,7 @@
 const nextConfig = {
     devIndicators: false,
     images: {
-        domains: ['lh3.googleusercontent.com']
+        domains: ['lh3.googleusercontent.com', 'fakestoreapi.com']
     }
 };
 

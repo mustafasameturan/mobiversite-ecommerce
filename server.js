@@ -152,6 +152,27 @@ server.get('/auth/me', (req, res) => {
   }
 })
 
+server.get('/products/search', (req, res) => {
+  const { q } = req.query
+  
+  if (!q || q.trim() === '') {
+    return res.status(400).json({ 
+      error: 'Search query is required' 
+    })
+  }
+  
+  const db = router.db
+  const allProducts = db.get('products').value()
+  
+  const searchQuery = q.toLowerCase().trim()
+  
+  const filteredProducts = allProducts.filter(product => 
+    product.title.toLowerCase().includes(searchQuery)
+  )
+  
+  res.json(filteredProducts)
+})
+
 server.use(router)
 
 server.listen(3010, () => {})

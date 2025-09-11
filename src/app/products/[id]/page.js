@@ -1,13 +1,38 @@
 'use client';
 
-import Image from 'next/image';
 import Button from '@/components/ui/Button';
 import QuantityInput from '@/components/ui/QuantityInput';
-import { useState } from 'react';
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import { use, useEffect, useState } from 'react';
+import { handleGetProductById } from '../client-actions';
 
 export default function ProductDetail({ params }) {
+
+    const router = useRouter();
+    const resolvedParams = use(params);
+    
     const [quantity, setQuantity] = useState(1);
     const [isWishlisted, setIsWishlisted] = useState(false);
+    const [product, setProduct] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchProduct = async () => {
+            if (resolvedParams.id) {
+                setLoading(true);
+                const result = await handleGetProductById(resolvedParams.id);
+                if (result.success) {
+                    setProduct(result.product);
+                } else {
+                    router.push('/products');
+                }
+                setLoading(false);
+            }
+        };
+
+        fetchProduct();
+    }, [resolvedParams.id, router]);
 
     const handleToggleWishlist = () => {
         setIsWishlisted(!isWishlisted);
@@ -17,27 +42,65 @@ export default function ProductDetail({ params }) {
         setQuantity(newQuantity);
     };
 
+    if (loading) {
+        return (
+            <div className="animate-pulse">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div className="bg-gray-200 aspect-[4/3] rounded-lg"></div>
+                    <div className="space-y-4">
+                        <div className="bg-gray-200 h-4 rounded w-1/4"></div>
+                        <div className="bg-gray-200 h-8 rounded w-3/4"></div>
+                        <div className="bg-gray-200 h-6 rounded w-1/3"></div>
+                        <div className="bg-gray-200 h-20 rounded"></div>
+                        <div className="bg-gray-200 h-12 rounded w-1/2"></div>
+                        <div className="flex gap-3">
+                            <div className="bg-gray-200 h-12 rounded flex-1"></div>
+                            <div className="bg-gray-200 h-12 rounded w-48"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    if (!product) {
+        return (
+            <div className="text-center py-12">
+                <p className="text-gray-500 text-lg">Product not found.</p>
+            </div>
+        );
+    }
+
     return (
         <>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                <div className="w-full h-auto aspect-[4/3] bg-center bg-no-repeat bg-cover rounded-lg overflow-hidden shadow-sm">
-                    <Image 
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPCbs5TtGRuM80FCo43anTRy72xKo92VEa_O9xGxbqQrx_rchCXOo3-iWWqtBI2IryRPoLyS91SuFYQEbxULPQn2PUkUCQc8ot3fFJe5Pw5yRTLLpEo6Ju1cEECk54h3zWi651vEizeJhLLk0jRaRzDlFUEmO2Oj9YUdgNaCGuNRGBr13C3NG_IJ4rhuVq-cfwzCuFqwIaBl0eAag0Cn5ZS8tcjUW1mRTEVTY72cp4SZIfOQNXrjH7w2PiZS63CTpV8e_RdItE7Gc"
-                        alt="TechPro X500 Smartphone"
-                        width={800}
-                        height={600}
-                        className="w-full h-full object-cover"
-                    />
+                <div className="relative w-full bg-white rounded-lg overflow-hidden shadow-sm border border-gray-100">
+                    <div className="relative w-full aspect-square">
+                        <Image 
+                            src={product.image}
+                            alt={product.title}
+                            fill
+                            className="object-contain p-4"
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                            priority
+                        />
+                    </div>
                 </div>                    
                 <div className="flex flex-col gap-6">
                     <div>
-                        <p className="text-sm font-medium text-gray-500">Smartphones</p>
-                        <h1 className="text-4xl font-bold text-gray-900 mt-1">TechPro X500 Smartphone</h1>
-                        <p className="text-3xl font-semibold text-gray-800 mt-4">$599</p>
+                        <p className="text-sm font-medium text-gray-500 capitalize">{product.category}</p>
+                        <h1 className="text-4xl font-bold text-gray-900 mt-1">{product.title}</h1>
+                        <p className="text-3xl font-semibold text-gray-800 mt-4">${product.price}</p>
+                        <div className="flex items-center gap-2 mt-2">
+                            <div className="flex items-center gap-1">
+                                <span className="material-symbols-outlined text-yellow-400">star</span>
+                                <span className="text-gray-600">{product.rating?.rate || 0}</span>
+                            </div>
+                            <span className="text-gray-400">({product.rating?.count || 0} reviews)</span>
+                        </div>
                     </div>
                     <p className="text-base text-gray-600">
-                        Experience the future with the TechPro X500. Featuring a stunning display, powerful processor, and advanced camera system, this smartphone redefines mobile
-                        technology. Available in Midnight Black and Arctic White.
+                        {product.description}
                     </p>
                     <QuantityInput
                         value={quantity}

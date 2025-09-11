@@ -10,7 +10,10 @@
       "rating": {
         "rate": 3.9,
         "count": 120
-      }
+      },
+      "sizes": "M",
+      "colors": ["Black", "Navy", "Green"],
+      "featured": true
     },
     {
       "id": 2,
@@ -22,7 +25,10 @@
       "rating": {
         "rate": 4.1,
         "count": 259
-      }
+      },
+      "sizes": ["S", "M", "L", "XL"],
+      "colors": ["White", "Gray", "Black"],
+      "featured": false
     },
     {
       "id": 3,
@@ -34,7 +40,10 @@
       "rating": {
         "rate": 4.7,
         "count": 500
-      }
+      },
+      "sizes": ["M", "L", "XL"],
+      "colors": ["Blue", "Black", "Brown"],
+      "featured": true
     },
     {
       "id": 4,
@@ -46,7 +55,10 @@
       "rating": {
         "rate": 2.1,
         "count": 430
-      }
+      },
+      "sizes": ["S", "M", "L"],
+      "colors": ["Navy", "Khaki", "Gray"],
+      "featured": false
     },
     {
       "id": 5,
@@ -58,7 +70,10 @@
       "rating": {
         "rate": 4.6,
         "count": 400
-      }
+      },
+      "sizes": ["One Size"],
+      "colors": ["Gold", "Silver"],
+      "featured": true
     },
     {
       "id": 6,
@@ -70,7 +85,10 @@
       "rating": {
         "rate": 3.9,
         "count": 70
-      }
+      },
+      "sizes": ["One Size"],
+      "colors": ["Gold"],
+      "featured": false
     },
     {
       "id": 7,
@@ -82,7 +100,10 @@
       "rating": {
         "rate": 3,
         "count": 400
-      }
+      },
+      "sizes": ["6", "7", "8", "9"],
+      "colors": ["White Gold"],
+      "featured": false
     },
     {
       "id": 8,
@@ -94,19 +115,25 @@
       "rating": {
         "rate": 1.9,
         "count": 100
-      }
+      },
+      "sizes": ["One Size"],
+      "colors": ["Rose Gold"],
+      "featured": false
     },
     {
       "id": 9,
       "title": "WD 2TB Elements Portable External Hard Drive - USB 3.0 ",
       "price": 64,
-      "description": "USB 3.0 and USB 2.0 Compatibility Fast data transfers Improve PC Performance High Capacity; Compatibility Formatted NTFS for Windows 10, Windows 8.1, Windows 7; Reformatting may be required for other operating systems; Compatibility may vary depending on user’s hardware configuration and operating system",
+      "description": "USB 3.0 and USB 2.0 Compatibility Fast data transfers Improve PC Performance High Capacity; Compatibility Formatted NTFS for Windows 10, Windows 8.1, Windows 7; Reformatting may be required for other operating systems; Compatibility may vary depending on user's hardware configuration and operating system",
       "category": "electronics",
       "image": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_t.png",
       "rating": {
         "rate": 3.3,
         "count": 203
-      }
+      },
+      "sizes": ["2TB"],
+      "colors": ["Black"],
+      "featured": true
     },
     {
       "id": 10,
@@ -118,7 +145,10 @@
       "rating": {
         "rate": 2.9,
         "count": 470
-      }
+      },
+      "sizes": ["1TB"],
+      "colors": ["Black"],
+      "featured": false
     },
     {
       "id": 11,
@@ -130,7 +160,10 @@
       "rating": {
         "rate": 4.8,
         "count": 319
-      }
+      },
+      "sizes": ["256GB"],
+      "colors": ["Black"],
+      "featured": true
     },
     {
       "id": 12,
@@ -142,7 +175,10 @@
       "rating": {
         "rate": 4.8,
         "count": 400
-      }
+      },
+      "sizes": ["4TB"],
+      "colors": ["Black"],
+      "featured": false
     },
     {
       "id": 13,
@@ -154,7 +190,10 @@
       "rating": {
         "rate": 2.9,
         "count": 250
-      }
+      },
+      "sizes": ["21.5 inch"],
+      "colors": ["Black"],
+      "featured": false
     },
     {
       "id": 14,
@@ -166,7 +205,10 @@
       "rating": {
         "rate": 2.2,
         "count": 140
-      }
+      },
+      "sizes": ["49 inch"],
+      "colors": ["Black"],
+      "featured": true
     },
     {
       "id": 15,
@@ -178,7 +220,10 @@
       "rating": {
         "rate": 2.6,
         "count": 235
-      }
+      },
+      "sizes": ["S", "M", "L", "XL"],
+      "colors": ["Navy", "Black", "Red"],
+      "featured": false
     },
     {
       "id": 16,
@@ -190,7 +235,10 @@
       "rating": {
         "rate": 2.9,
         "count": 340
-      }
+      },
+      "sizes": ["S", "M", "L", "XL"],
+      "colors": ["Black", "Brown"],
+      "featured": false
     },
     {
       "id": 17,
@@ -202,7 +250,10 @@
       "rating": {
         "rate": 3.8,
         "count": 679
-      }
+      },
+      "sizes": ["S", "M", "L"],
+      "colors": ["Striped", "Blue", "Gray"],
+      "featured": false
     },
     {
       "id": 18,
@@ -214,7 +265,10 @@
       "rating": {
         "rate": 4.7,
         "count": 130
-      }
+      },
+      "sizes": ["S", "M", "L", "XL"],
+      "colors": ["White", "Black", "Navy"],
+      "featured": false
     },
     {
       "id": 19,
@@ -226,7 +280,10 @@
       "rating": {
         "rate": 4.5,
         "count": 146
-      }
+      },
+      "sizes": ["S", "M", "L", "XL"],
+      "colors": ["White", "Pink", "Blue"],
+      "featured": false
     },
     {
       "id": 20,
@@ -238,7 +295,10 @@
       "rating": {
         "rate": 3.6,
         "count": 145
-      }
+      },
+      "sizes": ["S", "M", "L", "XL"],
+      "colors": ["Gray", "White", "Black"],
+      "featured": false
     }
   ],
   "carts": [
