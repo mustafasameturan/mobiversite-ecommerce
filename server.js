@@ -173,6 +173,204 @@ server.get('/products/search', (req, res) => {
   res.json(filteredProducts)
 })
 
+server.post('/orders', (req, res) => {
+  const token = req.headers.authorization?.replace('Bearer ', '')
+  
+  if (!token) {
+    return res.status(401).json({ error: 'Authentication required' })
+  }
+  
+  try {
+    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString())
+    
+    if (payload.exp < Date.now()) {
+      return res.status(401).json({ error: 'Token expired' })
+    }
+    
+    const db = router.db
+    const user = db.get('users').find({ id: payload.userId }).value()
+    
+    if (!user) {
+      return res.status(401).json({ error: 'User not found' })
+    }
+    
+    const { items, totalAmount } = req.body
+    
+    if (!items || !Array.isArray(items) || items.length === 0) {
+      return res.status(400).json({ error: 'Order items are required' })
+    }
+    
+    if (!totalAmount || totalAmount <= 0) {
+      return res.status(400).json({ error: 'Total amount must be greater than 0' })
+    }
+    
+    const newOrder = {
+      id: Date.now(),
+      userId: user.id,
+      items: items.map(item => ({
+        productId: item.id,
+        title: item.title,
+        price: item.price,
+        quantity: item.quantity
+      })),
+      totalAmount,
+      status: 'completed',
+      date: new Date().toISOString()
+    }
+    
+    db.get('orders').push(newOrder).write()
+    
+    res.status(201).json({
+      message: 'Order created successfully',
+      order: newOrder
+    })
+  } catch (error) {
+    res.status(401).json({ error: 'Invalid token' })
+  }
+})
+
+server.get('/orders/user/:userId', (req, res) => {
+  const token = req.headers.authorization?.replace('Bearer ', '')
+  const { userId } = req.params
+  
+  if (!token) {
+    return res.status(401).json({ error: 'Authentication required' })
+  }
+  
+  try {
+    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString())
+    
+    if (payload.exp < Date.now()) {
+      return res.status(401).json({ error: 'Token expired' })
+    }
+    
+    if (payload.userId !== parseInt(userId)) {
+      return res.status(403).json({ error: 'Access denied' })
+    }
+    
+    const db = router.db
+    const userOrders = db.get('orders')
+      .filter({ userId: parseInt(userId) })
+      .orderBy(['date'], ['desc'])
+      .value()
+    
+    res.json(userOrders)
+  } catch (error) {
+    res.status(401).json({ error: 'Invalid token' })
+  }
+})
+
+server.get('/addresses/user/:userId', (req, res) => {
+  const token = req.headers.authorization?.replace('Bearer ', '')
+  const { userId } = req.params
+  
+  if (!token) {
+    return res.status(401).json({ error: 'Authentication required' })
+  }
+  
+  try {
+    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString())
+    
+    if (payload.exp < Date.now()) {
+      return res.status(401).json({ error: 'Token expired' })
+    }
+    
+    if (payload.userId !== parseInt(userId)) {
+      return res.status(403).json({ error: 'Access denied' })
+    }
+    
+    const db = router.db
+    const userAddresses = db.get('addresses')
+      .filter({ userId: parseInt(userId) })
+      .value()
+    
+    res.json(userAddresses)
+  } catch (error) {
+    res.status(401).json({ error: 'Invalid token' })
+  }
+})
+
+server.post('/addresses', (req, res) => {
+  const token = req.headers.authorization?.replace('Bearer ', '')
+  
+  if (!token) {
+    return res.status(401).json({ error: 'Authentication required' })
+  }
+  
+  try {
+    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString())
+    
+    if (payload.exp < Date.now()) {
+      return res.status(401).json({ error: 'Token expired' })
+    }
+    
+    const db = router.db
+    const user = db.get('users').find({ id: payload.userId }).value()
+    
+    if (!user) {
+      return res.status(401).json({ error: 'User not found' })
+    }
+    
+    const { name, address, city } = req.body
+    
+    if (!name || !address || !city) {
+      return res.status(400).json({ error: 'Name, address and city are required' })
+    }
+    
+    const newAddress = {
+      id: Date.now(),
+      userId: user.id,
+      name: name.trim(),
+      address: address.trim(),
+      city: city.trim(),
+      createdAt: new Date().toISOString()
+    }
+    
+    db.get('addresses').push(newAddress).write()
+    
+    res.status(201).json({
+      message: 'Address created successfully',
+      address: newAddress
+    })
+  } catch (error) {
+    res.status(401).json({ error: 'Invalid token' })
+  }
+})
+
+server.delete('/addresses/:id', (req, res) => {
+  const token = req.headers.authorization?.replace('Bearer ', '')
+  const { id } = req.params
+  
+  if (!token) {
+    return res.status(401).json({ error: 'Authentication required' })
+  }
+  
+  try {
+    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString())
+    
+    if (payload.exp < Date.now()) {
+      return res.status(401).json({ error: 'Token expired' })
+    }
+    
+    const db = router.db
+    const address = db.get('addresses').find({ id: parseInt(id) }).value()
+    
+    if (!address) {
+      return res.status(404).json({ error: 'Address not found' })
+    }
+    
+    if (address.userId !== payload.userId) {
+      return res.status(403).json({ error: 'Access denied' })
+    }
+    
+    db.get('addresses').remove({ id: parseInt(id) }).write()
+    
+    res.json({ message: 'Address deleted successfully' })
+  } catch (error) {
+    res.status(401).json({ error: 'Invalid token' })
+  }
+})
+
 server.use(router)
 
 server.listen(3010, () => {})

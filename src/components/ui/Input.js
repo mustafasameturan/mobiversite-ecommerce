@@ -50,7 +50,6 @@ export default function Input({
         full: "rounded-md"
     };
     
-    // Determine rounding based on context or explicit prop
     const rounding = props.rounding || "full";
     
     const variantClasses = error ? variants.error : (variants[variant] || variants.default);

@@ -1,7 +1,7 @@
 'use client'
 
-import { createContext, useContext, useState, useEffect } from 'react'
 import { logoutAction } from '@/app/auth/actions'
+import { createContext, useContext, useEffect, useState } from 'react'
 
 const AuthContext = createContext()
 
@@ -16,6 +16,7 @@ export const useAuth = () => {
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null)
     const [loading, setLoading] = useState(true)
+    const [token, setToken] = useState(null)
 
     const getUserFromCookie = () => {
         if (typeof window === 'undefined') return null
@@ -37,6 +38,17 @@ export const AuthProvider = ({ children }) => {
         return null
     }
 
+    const getTokenFromCookie = () => {
+        if (typeof window === 'undefined') return null
+        
+        const cookies = document.cookie.split(';')
+        const tokenCookie = cookies.find(cookie => 
+            cookie.trim().startsWith('auth-token=')
+        )
+
+        return tokenCookie ? tokenCookie.split('=')[1] : null
+    }
+
     const logout = async () => {
         setUser(null)
         await logoutAction();
@@ -45,6 +57,8 @@ export const AuthProvider = ({ children }) => {
     useEffect(() => {
         const userInfo = getUserFromCookie()
         setUser(userInfo)
+        const token = getTokenFromCookie()
+        setToken(token)
         setLoading(false)
 
         const checkUserStatus = () => {
@@ -67,6 +81,7 @@ export const AuthProvider = ({ children }) => {
     const value = {
         user,
         loading,
+        token,
         logout,
         refreshUser,
         isAuthenticated: !!user

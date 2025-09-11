@@ -7,6 +7,7 @@ import { api } from '@/services/api'
 export async function loginAction(prevState, formData) {
     const email = formData.get('email')
     const password = formData.get('password')
+    const redirectUrl = formData.get('redirect') || '/'
     
     if (!email || !password) {
         return { 
@@ -21,7 +22,7 @@ export async function loginAction(prevState, formData) {
         if (data.token && data.user) {
             const cookieStore = await cookies()
             cookieStore.set('auth-token', data.token, {
-                httpOnly: true,
+                httpOnly: false,
                 secure: process.env.NODE_ENV === 'production',
                 sameSite: 'lax',
                 maxAge: 60 * 60 * 24 * 7
@@ -38,7 +39,7 @@ export async function loginAction(prevState, formData) {
                 maxAge: 60 * 60 * 24 * 7
             })
 
-            return { success: true, user: data.user, redirect: '/' }
+            return { success: true, user: data.user, redirect: redirectUrl }
         }
 
         return { 
@@ -58,6 +59,7 @@ export async function registerAction(prevState, formData) {
     const email = formData.get('email')
     const password = formData.get('password')
     const confirmPassword = formData.get('confirmPassword')
+    const redirectUrl = formData.get('redirect') || '/'
     
     if (!name || !email || !password || !confirmPassword) {
         return { 
@@ -103,7 +105,7 @@ export async function registerAction(prevState, formData) {
                 maxAge: 60 * 60 * 24 * 7
             })
 
-            return { success: true, user: data.user, redirect: '/' }
+            return { success: true, user: data.user, redirect: redirectUrl }
         }
 
         return { 

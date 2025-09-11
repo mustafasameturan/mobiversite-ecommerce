@@ -54,7 +54,6 @@ export default function Wishlist() {
         const item = wishlistItems.find(item => item.id === itemId);
         
         if (item) {
-            // Simulate adding to cart
             toast.promise(
                 new Promise((resolve) => setTimeout(resolve, 1000)),
                 {

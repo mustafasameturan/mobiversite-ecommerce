@@ -5,7 +5,7 @@ import loadingAnimation from "@/assets/lottie/loading.json";
 
 export default function Loading() {
     return (
-        <div className="flex items-center justify-center min-h-[400px] w-full">
+        <div className="flex items-center justify-center min-h-[calc(100vh-5rem)] w-full">
             <div className="w-32 h-32">
                 <Lottie 
                     animationData={loadingAnimation} 

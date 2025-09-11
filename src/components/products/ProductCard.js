@@ -3,10 +3,12 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { useCart } from "@/contexts/CartContext";
 
 export default function ProductCard({ product }) {
     const router = useRouter();
     const [isWishlisted, setIsWishlisted] = useState(false);
+    const { addItem } = useCart();
 
     if (!product) {
         return null;
@@ -14,7 +16,7 @@ export default function ProductCard({ product }) {
 
     const handleToggleWishlist = () => {
         setIsWishlisted(!isWishlisted);
-        
+
         if (!isWishlisted) {
             toast.success(`${product.title} added to wishlist`, {
                 icon: '❤️',
@@ -30,7 +32,12 @@ export default function ProductCard({ product }) {
 
     const handleAddToCart = () => {
         toast.promise(
-            new Promise((resolve) => setTimeout(resolve, 1000)),
+            new Promise((resolve) => {
+                setTimeout(() => {
+                    addItem(product);
+                    resolve();
+                }, 1000);
+            }),
             {
                 loading: `Adding ${product.title} to cart...`,
                 success: `${product.title} added to cart!`,
@@ -56,7 +63,7 @@ export default function ProductCard({ product }) {
                     className="bg-white/90 hover:bg-white shadow-sm"
                 >
                     {isWishlisted ? (
-                        <span className="material-symbols-outlined text-red-500" style={{fontVariationSettings: '"FILL" 1'}}>favorite</span>
+                        <span className="material-symbols-outlined text-red-500" style={{ fontVariationSettings: '"FILL" 1' }}>favorite</span>
                     ) : (
                         <span className="material-symbols-outlined text-gray-400 hover:text-red-500 transition-colors">favorite_border</span>
                     )}

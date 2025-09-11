@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useAuth } from '@/contexts/AuthContext'
 import { handleLogin } from '@/app/auth/client-actions'
 import Button from "@/components/ui/Button"
@@ -9,16 +9,20 @@ import Link from "@/components/ui/Link"
 import Input from "@/components/ui/Input"
 
 export default function Login() {
-    const [pending, setPending] = useState(false)
+
     const { isAuthenticated } = useAuth()
     const router = useRouter()
+    const searchParams = useSearchParams()
+
+    const [pending, setPending] = useState(false)
+
+    const returnUrl = searchParams.get('returnUrl') || '/'
 
     useEffect(() => {
         if (isAuthenticated) {
-            const redirect = '/'
-            router.push(redirect)
+            router.push(returnUrl)
         }
-    }, [isAuthenticated, router])
+    }, [isAuthenticated, router, returnUrl])
 
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -44,7 +48,7 @@ export default function Login() {
                     <input 
                         type="hidden" 
                         name="redirect" 
-                        value={'/'} 
+                        value={returnUrl} 
                     />
                     
                     <div className="rounded-md shadow-sm -space-y-px">

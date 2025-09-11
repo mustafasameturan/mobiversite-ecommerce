@@ -12,7 +12,11 @@
         "count": 120
       },
       "sizes": "M",
-      "colors": ["Black", "Navy", "Green"],
+      "colors": [
+        "Black",
+        "Navy",
+        "Green"
+      ],
       "featured": true
     },
     {
@@ -26,8 +30,17 @@
         "rate": 4.1,
         "count": 259
       },
-      "sizes": ["S", "M", "L", "XL"],
-      "colors": ["White", "Gray", "Black"],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "White",
+        "Gray",
+        "Black"
+      ],
       "featured": false
     },
     {
@@ -41,8 +54,16 @@
         "rate": 4.7,
         "count": 500
       },
-      "sizes": ["M", "L", "XL"],
-      "colors": ["Blue", "Black", "Brown"],
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "Blue",
+        "Black",
+        "Brown"
+      ],
       "featured": true
     },
     {
@@ -56,8 +77,16 @@
         "rate": 2.1,
         "count": 430
       },
-      "sizes": ["S", "M", "L"],
-      "colors": ["Navy", "Khaki", "Gray"],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "Navy",
+        "Khaki",
+        "Gray"
+      ],
       "featured": false
     },
     {
@@ -71,8 +100,13 @@
         "rate": 4.6,
         "count": 400
       },
-      "sizes": ["One Size"],
-      "colors": ["Gold", "Silver"],
+      "sizes": [
+        "One Size"
+      ],
+      "colors": [
+        "Gold",
+        "Silver"
+      ],
       "featured": true
     },
     {
@@ -86,8 +120,12 @@
         "rate": 3.9,
         "count": 70
       },
-      "sizes": ["One Size"],
-      "colors": ["Gold"],
+      "sizes": [
+        "One Size"
+      ],
+      "colors": [
+        "Gold"
+      ],
       "featured": false
     },
     {
@@ -101,8 +139,15 @@
         "rate": 3,
         "count": 400
       },
-      "sizes": ["6", "7", "8", "9"],
-      "colors": ["White Gold"],
+      "sizes": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "colors": [
+        "White Gold"
+      ],
       "featured": false
     },
     {
@@ -116,8 +161,12 @@
         "rate": 1.9,
         "count": 100
       },
-      "sizes": ["One Size"],
-      "colors": ["Rose Gold"],
+      "sizes": [
+        "One Size"
+      ],
+      "colors": [
+        "Rose Gold"
+      ],
       "featured": false
     },
     {
@@ -131,8 +180,12 @@
         "rate": 3.3,
         "count": 203
       },
-      "sizes": ["2TB"],
-      "colors": ["Black"],
+      "sizes": [
+        "2TB"
+      ],
+      "colors": [
+        "Black"
+      ],
       "featured": true
     },
     {
@@ -146,8 +199,12 @@
         "rate": 2.9,
         "count": 470
       },
-      "sizes": ["1TB"],
-      "colors": ["Black"],
+      "sizes": [
+        "1TB"
+      ],
+      "colors": [
+        "Black"
+      ],
       "featured": false
     },
     {
@@ -161,8 +218,12 @@
         "rate": 4.8,
         "count": 319
       },
-      "sizes": ["256GB"],
-      "colors": ["Black"],
+      "sizes": [
+        "256GB"
+      ],
+      "colors": [
+        "Black"
+      ],
       "featured": true
     },
     {
@@ -176,8 +237,12 @@
         "rate": 4.8,
         "count": 400
       },
-      "sizes": ["4TB"],
-      "colors": ["Black"],
+      "sizes": [
+        "4TB"
+      ],
+      "colors": [
+        "Black"
+      ],
       "featured": false
     },
     {
@@ -191,8 +256,12 @@
         "rate": 2.9,
         "count": 250
       },
-      "sizes": ["21.5 inch"],
-      "colors": ["Black"],
+      "sizes": [
+        "21.5 inch"
+      ],
+      "colors": [
+        "Black"
+      ],
       "featured": false
     },
     {
@@ -206,8 +275,12 @@
         "rate": 2.2,
         "count": 140
       },
-      "sizes": ["49 inch"],
-      "colors": ["Black"],
+      "sizes": [
+        "49 inch"
+      ],
+      "colors": [
+        "Black"
+      ],
       "featured": true
     },
     {
@@ -221,8 +294,17 @@
         "rate": 2.6,
         "count": 235
       },
-      "sizes": ["S", "M", "L", "XL"],
-      "colors": ["Navy", "Black", "Red"],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "Navy",
+        "Black",
+        "Red"
+      ],
       "featured": false
     },
     {
@@ -236,8 +318,16 @@
         "rate": 2.9,
         "count": 340
       },
-      "sizes": ["S", "M", "L", "XL"],
-      "colors": ["Black", "Brown"],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "Black",
+        "Brown"
+      ],
       "featured": false
     },
     {
@@ -251,8 +341,16 @@
         "rate": 3.8,
         "count": 679
       },
-      "sizes": ["S", "M", "L"],
-      "colors": ["Striped", "Blue", "Gray"],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "Striped",
+        "Blue",
+        "Gray"
+      ],
       "featured": false
     },
     {
@@ -266,8 +364,17 @@
         "rate": 4.7,
         "count": 130
       },
-      "sizes": ["S", "M", "L", "XL"],
-      "colors": ["White", "Black", "Navy"],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "White",
+        "Black",
+        "Navy"
+      ],
       "featured": false
     },
     {
@@ -281,8 +388,17 @@
         "rate": 4.5,
         "count": 146
       },
-      "sizes": ["S", "M", "L", "XL"],
-      "colors": ["White", "Pink", "Blue"],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "White",
+        "Pink",
+        "Blue"
+      ],
       "featured": false
     },
     {
@@ -296,125 +412,21 @@
         "rate": 3.6,
         "count": 145
       },
-      "sizes": ["S", "M", "L", "XL"],
-      "colors": ["Gray", "White", "Black"],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "Gray",
+        "White",
+        "Black"
+      ],
       "featured": false
     }
   ],
-  "carts": [
-    {
-      "id": 1,
-      "userId": 1,
-      "date": "2020-03-02T00:00:00.000Z",
-      "products": [
-        {
-          "productId": 1,
-          "quantity": 4
-        },
-        {
-          "productId": 2,
-          "quantity": 1
-        },
-        {
-          "productId": 3,
-          "quantity": 6
-        }
-      ],
-      "__v": 0
-    },
-    {
-      "id": 2,
-      "userId": 1,
-      "date": "2020-01-02T00:00:00.000Z",
-      "products": [
-        {
-          "productId": 2,
-          "quantity": 4
-        },
-        {
-          "productId": 1,
-          "quantity": 10
-        },
-        {
-          "productId": 5,
-          "quantity": 2
-        }
-      ],
-      "__v": 0
-    },
-    {
-      "id": 3,
-      "userId": 2,
-      "date": "2020-03-01T00:00:00.000Z",
-      "products": [
-        {
-          "productId": 1,
-          "quantity": 2
-        },
-        {
-          "productId": 9,
-          "quantity": 1
-        }
-      ],
-      "__v": 0
-    },
-    {
-      "id": 4,
-      "userId": 3,
-      "date": "2020-01-01T00:00:00.000Z",
-      "products": [
-        {
-          "productId": 1,
-          "quantity": 4
-        }
-      ],
-      "__v": 0
-    },
-    {
-      "id": 5,
-      "userId": 3,
-      "date": "2020-03-01T00:00:00.000Z",
-      "products": [
-        {
-          "productId": 7,
-          "quantity": 1
-        },
-        {
-          "productId": 8,
-          "quantity": 1
-        }
-      ],
-      "__v": 0
-    },
-    {
-      "id": 6,
-      "userId": 4,
-      "date": "2020-03-01T00:00:00.000Z",
-      "products": [
-        {
-          "productId": 10,
-          "quantity": 2
-        },
-        {
-          "productId": 12,
-          "quantity": 3
-        }
-      ],
-      "__v": 0
-    },
-    {
-      "id": 7,
-      "userId": 8,
-      "date": "2020-03-01T00:00:00.000Z",
-      "products": [
-        {
-          "productId": 18,
-          "quantity": 1
-        }
-      ],
-      "__v": 0
-    }
-  ],
+  "carts": [],
   "users": [
     {
       "id": 1757453982492,
@@ -433,6 +445,92 @@
       "name": "Mustafa Samet Turan",
       "email": "sameturanyedek@gmail.com",
       "password": "123456"
+    }
+  ],
+  "addresses": [
+    {
+      "id": 1757624830537,
+      "userId": 1757605500866,
+      "name": "home",
+      "address": "eryaman",
+      "city": "ankara",
+      "createdAt": "2025-09-11T21:07:10.537Z"
+    },
+    {
+      "id": 1757625745844,
+      "userId": 1757605500866,
+      "name": "iş",
+      "address": "bilkent",
+      "city": "ankara",
+      "createdAt": "2025-09-11T21:22:25.844Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1757625315715,
+      "userId": 1757605500866,
+      "items": [
+        {
+          "title": "Rain Jacket Women Windbreaker Striped Climbing Raincoats",
+          "price": 39.99,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 39.99,
+      "status": "completed",
+      "date": "2025-09-11T21:15:15.715Z"
+    },
+    {
+      "id": 1757625480389,
+      "userId": 1757605500866,
+      "items": [
+        {
+          "title": "Rain Jacket Women Windbreaker Striped Climbing Raincoats",
+          "price": 39.99,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 39.99,
+      "status": "completed",
+      "date": "2025-09-11T21:18:00.389Z"
+    },
+    {
+      "id": 1757625568181,
+      "userId": 1757605500866,
+      "items": [
+        {
+          "title": "Mens Cotton Jacket",
+          "price": 55.99,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 55.99,
+      "status": "completed",
+      "date": "2025-09-11T21:19:28.181Z"
+    },
+    {
+      "id": 1757625766458,
+      "userId": 1757605500866,
+      "items": [
+        {
+          "title": "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops",
+          "price": 109.95,
+          "quantity": 2
+        },
+        {
+          "title": "Mens Cotton Jacket",
+          "price": 55.99,
+          "quantity": 4
+        },
+        {
+          "title": "John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet",
+          "price": 695,
+          "quantity": 2
+        }
+      ],
+      "totalAmount": 1833.8600000000001,
+      "status": "completed",
+      "date": "2025-09-11T21:22:46.458Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useAuth } from '@/contexts/AuthContext'
 import { handleRegister } from '@/app/auth/client-actions'
 import Button from "@/components/ui/Button"
@@ -9,15 +9,20 @@ import Input from "@/components/ui/Input"
 import Link from "@/components/ui/Link"
 
 export default function Register() {
-    const [pending, setPending] = useState(false)
+
     const { isAuthenticated } = useAuth()
     const router = useRouter()
+    const searchParams = useSearchParams()
+
+    const [pending, setPending] = useState(false)
+    
+    const returnUrl = searchParams.get('returnUrl') || '/'
 
     useEffect(() => {
         if (isAuthenticated) {
-            router.push('/')
+            router.push(returnUrl)
         }
-    }, [isAuthenticated, router])
+    }, [isAuthenticated, router, returnUrl])
 
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -40,6 +45,13 @@ export default function Register() {
                 </div>
 
                 <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+                    {/* Hidden redirect field */}
+                    <input 
+                        type="hidden" 
+                        name="redirect" 
+                        value={returnUrl} 
+                    />
+                    
                     <div className="rounded-md shadow-sm -space-y-px">
                         <Input
                             type="text"
