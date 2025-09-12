@@ -88,7 +88,7 @@ export async function registerAction(prevState, formData) {
         if (data.token && data.user) {
             const cookieStore = await cookies()
             cookieStore.set('auth-token', data.token, {
-                httpOnly: true,
+                httpOnly: false,
                 secure: process.env.NODE_ENV === 'production',
                 sameSite: 'lax',
                 maxAge: 60 * 60 * 24 * 7
