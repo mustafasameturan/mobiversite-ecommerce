@@ -32,7 +32,6 @@ npm run dev
 I built a simple and clean design.
 To make the design smoother and more user-friendly, I used **react-hot-toast** for notifications.
 I added **Lottie animations** for more interaction.
-Besides the requirements, I added product filtering, search, and infinite scroll pagination on the products page.
 
 ## Explanations
 
