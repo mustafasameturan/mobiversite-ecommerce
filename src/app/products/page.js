@@ -119,6 +119,22 @@ const Products = () => {
                selectedColor !== null;
     };
 
+    const getPageTitle = () => {
+        if (searchQuery) {
+            return `Search results for "${searchQuery}"`;
+        }
+        
+        if (hasActiveFilters()) {
+            let title = 'Filtered Products';
+            if (selectedCategory !== 'All Categories') {
+                title = selectedCategory;
+            }
+            return title;
+        }
+        
+        return 'All Products';
+    };
+
     useEffect(() => {
         loadFiltersFromStorage();
     }, []);
@@ -228,7 +244,7 @@ const Products = () => {
             <div className="lg:col-span-3">
                 <div className="flex flex-wrap justify-between items-center gap-4 mb-6">
                     <h1 className="text-slate-800 tracking-tight text-3xl font-bold leading-tight">
-                        {searchQuery ? `Search results for "${searchQuery}"` : 'All Products'}
+                        {getPageTitle()}
                     </h1>
                     <div className="flex items-center gap-4">
                         <Dropdown

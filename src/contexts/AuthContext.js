@@ -23,7 +23,6 @@ export const AuthProvider = ({ children }) => {
                 const userInfo = userCookie.split('=')[1]
                 return JSON.parse(decodeURIComponent(userInfo))
             } catch (error) {
-                console.error('Error parsing user cookie:', error)
                 return null
             }
         }

@@ -86,9 +86,7 @@ export default function CheckoutModal({ isOpen, onClose, cartItems, totalAmount 
         
         clearCart();
       }
-    } catch (error) {
-      console.error('Order creation failed:', error);
-    } finally {
+    } catch (error) {} finally {
       setLoading(false);
     }
   };

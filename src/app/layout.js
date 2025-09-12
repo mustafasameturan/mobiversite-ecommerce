@@ -15,6 +15,9 @@ const quicksand = Quicksand({
 export const metadata = {
   title: "Mobiversite E-commerce",
   description: "Mobiversite E-commerce",
+  icons: {
+    icon: '/favicon.ico',
+  },
 };
 
 export default function RootLayout({ children }) {

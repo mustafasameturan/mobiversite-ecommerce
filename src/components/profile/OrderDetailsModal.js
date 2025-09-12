@@ -22,11 +22,9 @@ export default function OrderDetailsModal({ isOpen, onClose, orderId }) {
             if (result.success) {
                 setOrder(result.order);
             } else {
-                console.error('Failed to fetch order details:', result.error);
                 setOrder(null);
             }
         } catch (error) {
-            console.error('Error fetching order details:', error);
             setOrder(null);
         } finally {
             setLoading(false);

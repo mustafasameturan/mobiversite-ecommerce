@@ -16,21 +16,21 @@ export default function Home() {
       id: 1,
       title: "Summer Sale",
       subtitle: "Up to 50% off on selected items",
-      image: "/images/banner1.png", // Fotoğraf yolu buraya
+      image: "/images/banner1.png",
       showButton: true
     },
     {
       id: 2,
       title: "New Arrivals",
       subtitle: "Latest tech gadgets just landed",
-      image: "/images/banner2.png", // Fotoğraf yolu buraya
+      image: "/images/banner2.png",
       showButton: true
     },
     {
       id: 3,
       title: "Premium Accessories",
       subtitle: "Complete your style with our collection",
-      image: "/images/banner3.png", // Fotoğraf yolu buraya
+      image: "/images/banner3.png",
       showButton: true
     }
   ];
@@ -110,15 +110,15 @@ export default function Home() {
 
         <button
           onClick={() => setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length)}
-          className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 text-white p-2 rounded-full transition-colors"
+          className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 text-white p-2 rounded-full transition-colors flex items-center justify-center"
         >
-          <span className="material-symbols-outlined">chevron_left</span>
+          <span className="material-symbols-outlined text-xl leading-none">chevron_left</span>
         </button>
         <button
           onClick={() => setCurrentSlide((prev) => (prev + 1) % slides.length)}
-          className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 text-white p-2 rounded-full transition-colors"
+          className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 text-white p-2 rounded-full transition-colors flex items-center justify-center"
         >
-          <span className="material-symbols-outlined">chevron_right</span>
+          <span className="material-symbols-outlined text-xl leading-none">chevron_right</span>
         </button>
       </section>
 

@@ -67,13 +67,19 @@ export default function ProductCard({ product }) {
                     width="300"
                     height="300"
                 />
-                <div className="absolute inset-0 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 rounded-md"></div>
-                <div className="absolute inset-0 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="hidden md:block absolute inset-0 bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 rounded-md"></div>
+                <div className="hidden md:flex absolute inset-0 items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <Button type="button" variant="primary" size='sm' onClick={handleAddToCart}>Add to Cart</Button>
                     <Button type="button" variant="squareWhite" size="square" onClick={() => router.push(`/products/${product.id}`)}>
                         <span className="material-symbols-outlined text-lg">visibility</span>
                     </Button>
                 </div>
+            </div>
+            <div className="md:hidden flex gap-2 mt-2">
+                <Button type="button" variant="primary" size='sm' onClick={handleAddToCart}>Add to Cart</Button>
+                <Button type="button" variant="squareGray" size="square" onClick={() => router.push(`/products/${product.id}`)}>
+                    <span className="material-symbols-outlined text-lg">visibility</span>
+                </Button>
             </div>
             <div className="pt-2">
                 <p className="text-slate-800 text-base font-medium leading-normal truncate" title={product.title}>

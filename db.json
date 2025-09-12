@@ -463,6 +463,14 @@
       "address": "bilkent",
       "city": "ankara",
       "createdAt": "2025-09-11T21:22:25.844Z"
+    },
+    {
+      "id": 1757681153052,
+      "userId": 1757605500866,
+      "name": "ev 2",
+      "address": "eyüp",
+      "city": "istanbul",
+      "createdAt": "2025-09-12T12:45:53.052Z"
     }
   ],
   "orders": [
@@ -559,32 +567,44 @@
       "totalAmount": 39.99,
       "status": "completed",
       "date": "2025-09-12T05:59:19.848Z"
+    },
+    {
+      "id": 1757681164711,
+      "userId": 1757605500866,
+      "items": [
+        {
+          "title": "Mens Cotton Jacket",
+          "price": 55.99,
+          "quantity": 2
+        },
+        {
+          "title": "WD 2TB Elements Portable External Hard Drive - USB 3.0 ",
+          "price": 64,
+          "quantity": 1
+        },
+        {
+          "title": "Samsung 49-Inch CHG90 144Hz Curved Gaming Monitor (LC49HG90DMNXZA) – Super Ultrawide Screen QLED ",
+          "price": 999.99,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 1175.97,
+      "status": "completed",
+      "date": "2025-09-12T12:46:04.711Z"
     }
   ],
   "wishlists": [
     {
-      "id": 1757653090618,
-      "userId": 1757605500866,
-      "productId": 1,
-      "createdAt": "2025-09-12T04:58:10.618Z"
-    },
-    {
-      "id": 1757653145183,
-      "userId": 1757605500866,
-      "productId": 5,
-      "createdAt": "2025-09-12T04:59:05.183Z"
-    },
-    {
-      "id": 1757653899751,
-      "userId": 1757605500866,
+      "id": 1757665650982,
+      "userId": 1757606271885,
       "productId": 3,
-      "createdAt": "2025-09-12T05:11:39.751Z"
+      "createdAt": "2025-09-12T08:27:30.982Z"
     },
     {
-      "id": 1757653901503,
+      "id": 1757681204529,
       "userId": 1757605500866,
-      "productId": 7,
-      "createdAt": "2025-09-12T05:11:41.503Z"
+      "productId": 11,
+      "createdAt": "2025-09-12T12:46:44.529Z"
     }
   ]
 }

@@ -23,7 +23,7 @@ const Dropdown = ({
                 </label>
             )}
             <Menu as="div" className="relative">
-                <MenuButton className={buttonContent ? buttonClassName : `form-select flex min-w-0 flex-1 resize-none overflow-hidden rounded-md text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 border ${error ? 'border-red-500' : 'border-gray-300'} bg-white placeholder:text-gray-400 text-sm font-normal justify-between items-center data-active:ring-2 data-active:ring-blue-500 ${compact ? "h-10  pr-3 pl-3 w-auto min-w-[200px]" : "w-full h-12 p-3"}`}>
+                <MenuButton className={buttonContent ? buttonClassName : `form-select flex min-w-0 flex-1 resize-none overflow-hidden rounded-md text-slate-800 focus:outline-none border ${error ? 'border-red-500' : 'border-gray-300'} bg-white placeholder:text-gray-400 text-sm font-normal justify-between items-center data-active:ring-2 data-active:ring-blue-500 ${compact ? "h-10  pr-3 pl-3 w-auto min-w-[200px]" : "w-full h-12 p-3"}`}>
                     {buttonContent || (
                         <>
                             <span>{selectedValue || placeholder}</span>
