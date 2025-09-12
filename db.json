@@ -436,8 +436,8 @@
     },
     {
       "id": 1757605500866,
-      "name": "Mustafa Samet",
-      "email": "mustafasameturan@gmail.com",
+      "name": "Mustafa Samet 3",
+      "email": "mustafasameturan2@gmail.com",
       "password": "123456"
     },
     {
@@ -545,6 +545,20 @@
       "totalAmount": 1390,
       "status": "completed",
       "date": "2025-09-12T04:32:49.073Z"
+    },
+    {
+      "id": 1757656759848,
+      "userId": 1757605500866,
+      "items": [
+        {
+          "title": "Rain Jacket Women Windbreaker Striped Climbing Raincoats",
+          "price": 39.99,
+          "quantity": 1
+        }
+      ],
+      "totalAmount": 39.99,
+      "status": "completed",
+      "date": "2025-09-12T05:59:19.848Z"
     }
   ],
   "wishlists": [

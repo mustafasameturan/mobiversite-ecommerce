@@ -152,6 +152,70 @@ server.get('/auth/me', (req, res) => {
   }
 })
 
+server.put('/auth/profile', (req, res) => {
+  const token = req.headers.authorization?.replace('Bearer ', '')
+  
+  if (!token) {
+    return res.status(401).json({ error: 'Authentication required' })
+  }
+  
+  try {
+    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString())
+    
+    if (payload.exp < Date.now()) {
+      return res.status(401).json({ error: 'Token expired' })
+    }
+    
+    const db = router.db
+    const user = db.get('users').find({ id: payload.userId }).value()
+    
+    if (!user) {
+      return res.status(401).json({ error: 'User not found' })
+    }
+    
+    const { name, email } = req.body
+    
+    if (!name || !email) {
+      return res.status(400).json({ error: 'Name and email are required' })
+    }
+    
+    if (!isValidEmail(email)) {
+      return res.status(400).json({ error: 'Invalid email format' })
+    }
+    
+    // Check if email is already taken by another user
+    const existingUser = db.get('users')
+      .find({ email: email.toLowerCase().trim() })
+      .value()
+    
+    if (existingUser && existingUser.id !== payload.userId) {
+      return res.status(400).json({ error: 'Email is already taken' })
+    }
+    
+    // Update user
+    db.get('users')
+      .find({ id: payload.userId })
+      .assign({
+        name: name.trim(),
+        email: email.toLowerCase().trim()
+      })
+      .write()
+    
+    const updatedUser = db.get('users').find({ id: payload.userId }).value()
+    
+    res.json({
+      message: 'Profile updated successfully',
+      user: {
+        id: updatedUser.id,
+        name: updatedUser.name,
+        email: updatedUser.email
+      }
+    })
+  } catch (error) {
+    res.status(401).json({ error: 'Invalid token' })
+  }
+})
+
 server.get('/products/search', (req, res) => {
   const { q } = req.query
   
@@ -255,6 +319,39 @@ server.get('/orders/user/:userId', (req, res) => {
       .value()
     
     res.json(userOrders)
+  } catch (error) {
+    res.status(401).json({ error: 'Invalid token' })
+  }
+})
+
+server.get('/orders/:orderId', (req, res) => {
+  const token = req.headers.authorization?.replace('Bearer ', '')
+  const { orderId } = req.params
+  
+  if (!token) {
+    return res.status(401).json({ error: 'Authentication required' })
+  }
+  
+  try {
+    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString())
+    
+    if (payload.exp < Date.now()) {
+      return res.status(401).json({ error: 'Token expired' })
+    }
+    
+    const db = router.db
+    const order = db.get('orders').find({ id: parseInt(orderId) }).value()
+    
+    if (!order) {
+      return res.status(404).json({ error: 'Order not found' })
+    }
+    
+    // Check if order belongs to the authenticated user
+    if (order.userId !== payload.userId) {
+      return res.status(403).json({ error: 'Access denied' })
+    }
+    
+    res.json(order)
   } catch (error) {
     res.status(401).json({ error: 'Invalid token' })
   }

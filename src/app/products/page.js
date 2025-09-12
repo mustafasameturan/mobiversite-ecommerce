@@ -177,7 +177,10 @@ const Products = () => {
 
     return (
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-            <aside className="lg:col-span-1 bg-white p-6 rounded-lg shadow-sm lg:sticky lg:top-24 lg:max-h-[calc(100vh-19rem)] lg:overflow-y-auto">
+            <aside className="lg:col-span-1 bg-white p-6 rounded-lg shadow-sm 
+                           lg:sticky lg:top-24 lg:h-fit lg:max-h-[calc(100vh-6rem)] 
+                           h-96 max-h-96 overflow-y-auto
+                           lg:overflow-y-visible lg:overflow-x-hidden">
                 <h3 className="text-slate-800 text-xl font-bold leading-tight tracking-tight mb-6">Filters</h3>
                 <div className="space-y-4">
                     <Dropdown

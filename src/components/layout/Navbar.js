@@ -107,10 +107,9 @@ export default function Navbar() {
                             showIcons={true}
                             menuPosition="right"
                             buttonContent={
-                                <div
-                                    className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 transition-all"
-                                    style={{ backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDS4IEFm2dWHMr5gJEjU5BmKsmMMd-K0X5eHj6OPAQPjIUAUI_DYU5Sm2w1YMmbxMog6MTtMriwIeo-yzHj183hCHxtVz_DnAq6HGwOfrK0cbyZIfswsfQ5q908_KRz7sGjHiVXK7D711XswPi8jg_nHJDeCBFspl1tfpnwRbrzSQafw_UtK3oC8ClNwPVj7TUq3vq5VHwcRqRFc6UhTzAYKTKFsE3NNeFdGynQ6F3TD_dnHrkw3xM81MeJB5TlGcl-tBKTYWt6nrw")' }}
-                                />
+                                <div className="size-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center hover:ring-2 hover:ring-blue-500 hover:ring-offset-2 transition-all shadow-sm">
+                                    <span className="material-symbols-outlined text-white text-lg">person</span>
+                                </div>
                             }
                         />
                     </>

@@ -3,7 +3,7 @@
 import { getFeaturedProducts, getProductById, getProducts, searchProducts } from './actions'
 
 export async function handleGetProducts(filters = {}) {
-    await new Promise(resolve => setTimeout(resolve, 2000))
+    await new Promise(resolve => setTimeout(resolve, 1000))
 
     const result = await getProducts(filters)
 
@@ -15,7 +15,7 @@ export async function handleGetProducts(filters = {}) {
 }
 
 export async function handleGetProductById(id) {
-    await new Promise(resolve => setTimeout(resolve, 2000))
+    await new Promise(resolve => setTimeout(resolve, 1000))
 
     const result = await getProductById(id)
 
@@ -27,7 +27,7 @@ export async function handleGetProductById(id) {
 }
 
 export async function handleSearchProducts(query, filters = {}) {
-    await new Promise(resolve => setTimeout(resolve, 2000))
+    await new Promise(resolve => setTimeout(resolve, 1000))
 
     const result = await searchProducts(query, filters)
 
@@ -39,7 +39,7 @@ export async function handleSearchProducts(query, filters = {}) {
 }
 
 export async function handleGetFeaturedProducts() {
-    await new Promise(resolve => setTimeout(resolve, 2000))
+    await new Promise(resolve => setTimeout(resolve, 1000))
 
     const result = await getFeaturedProducts()
 
