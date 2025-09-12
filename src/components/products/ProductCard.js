@@ -1,33 +1,24 @@
 import Button from "@/components/ui/Button";
+import { useCart } from "@/contexts/CartContext";
+import { useWishlist } from "@/contexts/WishlistContext";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import toast from "react-hot-toast";
-import { useCart } from "@/contexts/CartContext";
 
 export default function ProductCard({ product }) {
+
     const router = useRouter();
-    const [isWishlisted, setIsWishlisted] = useState(false);
     const { addItem } = useCart();
+    const { toggleWishlist, isProductInWishlist } = useWishlist();
 
     if (!product) {
         return null;
     }
 
-    const handleToggleWishlist = () => {
-        setIsWishlisted(!isWishlisted);
+    const isWishlisted = isProductInWishlist(product.id);
 
-        if (!isWishlisted) {
-            toast.success(`${product.title} added to wishlist`, {
-                icon: '❤️',
-                duration: 2500
-            });
-        } else {
-            toast.success(`${product.title} removed from wishlist`, {
-                icon: '💔',
-                duration: 2500
-            });
-        }
+    const handleToggleWishlist = async () => {
+        await toggleWishlist(product);
     };
 
     const handleAddToCart = () => {
@@ -54,7 +45,6 @@ export default function ProductCard({ product }) {
 
     return (
         <div className="group relative flex flex-col gap-2 bg-white p-4 rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300">
-            {/* Heart Button */}
             <div className="absolute top-6 right-6 z-10">
                 <Button
                     variant="squareGray"

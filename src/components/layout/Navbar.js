@@ -5,6 +5,7 @@ import Dropdown from "@/components/ui/Dropdown";
 import Link from "@/components/ui/Link";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCart } from "@/contexts/CartContext";
+import { useWishlist } from "@/contexts/WishlistContext";
 import NextLink from 'next/link';
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -14,6 +15,7 @@ export default function Navbar() {
     const router = useRouter();
     const { logout, isAuthenticated } = useAuth();
     const { getItemCount } = useCart();
+    const { getWishlistCount } = useWishlist();
 
     const [selectedProfileOption, setSelectedProfileOption] = useState('');
     const [searchQuery, setSearchQuery] = useState('');
@@ -90,6 +92,11 @@ export default function Navbar() {
                         <div className="flex items-center gap-2">
                             <Button type="button" variant="squareGray" size="square" className="transition-colors relative" onClick={() => router.push('/wishlist')}>
                                 <span className="material-symbols-outlined text-xl">favorite_border</span>
+                                {getWishlistCount() > 0 && (
+                                    <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-xs font-bold text-white">
+                                        {getWishlistCount()}
+                                    </span>
+                                )}
                             </Button>
 
                         </div>

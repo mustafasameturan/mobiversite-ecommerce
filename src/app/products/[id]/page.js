@@ -7,14 +7,18 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { use, useEffect, useState } from 'react';
 import { handleGetProductById } from '../client-actions';
+import { useWishlist } from '@/contexts/WishlistContext';
+import { useCart } from '@/contexts/CartContext';
+import toast from 'react-hot-toast';
 
 export default function ProductDetail({ params }) {
 
     const router = useRouter();
     const resolvedParams = use(params);
-    
+    const { toggleWishlist, isProductInWishlist } = useWishlist();
+    const { addItem } = useCart();
+
     const [quantity, setQuantity] = useState(1);
-    const [isWishlisted, setIsWishlisted] = useState(false);
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
 
@@ -35,8 +39,36 @@ export default function ProductDetail({ params }) {
         fetchProduct();
     }, [resolvedParams.id, router]);
 
-    const handleToggleWishlist = () => {
-        setIsWishlisted(!isWishlisted);
+    const handleToggleWishlist = async () => {
+        if (product) {
+            await toggleWishlist(product);
+        }
+    };
+
+    const handleAddToCart = () => {
+        if (product) {
+            toast.promise(
+                new Promise((resolve) => {
+                    setTimeout(() => {
+                        for (let i = 0; i < quantity; i++) {
+                            addItem(product);
+                        }
+                        resolve();
+                    }, 1000);
+                }),
+                {
+                    loading: `Adding ${product.title} to cart...`,
+                    success: `${quantity > 1 ? `${quantity}x ` : ''}${product.title} added to cart!`,
+                    error: 'Failed to add item to cart'
+                },
+                {
+                    success: {
+                        icon: '🛒',
+                        duration: 3000
+                    }
+                }
+            );
+        }
     };
 
     const handleQuantityChange = (newQuantity) => {
@@ -72,6 +104,8 @@ export default function ProductDetail({ params }) {
         );
     }
 
+    const isWishlisted = isProductInWishlist(product.id);
+
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-0">
             <div className="mb-6 sm:mb-8">
@@ -84,7 +118,7 @@ export default function ProductDetail({ params }) {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                 <div className="relative w-full bg-white rounded-lg overflow-hidden shadow-sm border border-gray-100">
                     <div className="relative w-full aspect-square">
-                        <Image 
+                        <Image
                             src={product.image}
                             alt={product.title}
                             fill
@@ -93,7 +127,7 @@ export default function ProductDetail({ params }) {
                             priority
                         />
                     </div>
-                </div>                    
+                </div>
                 <div className="flex flex-col gap-6">
                     <div>
                         <p className="text-sm font-medium text-gray-500 capitalize">{product.category}</p>
@@ -117,27 +151,27 @@ export default function ProductDetail({ params }) {
                         max={10}
                     />
                     <div className="flex flex-col sm:flex-row gap-3">
-                        <Button 
-                            variant="primary" 
-                            size="lg" 
+                        <Button
+                            variant="primary"
+                            size="lg"
+                            onClick={handleAddToCart}
                             className="flex-1 flex items-center justify-center gap-2"
                         >
                             <span className="material-symbols-outlined">add_shopping_cart</span>
                             Add to Cart
                         </Button>
-                        <Button 
-                            variant="outline" 
-                            size="lg" 
+                        <Button
+                            variant="outline"
+                            size="lg"
                             onClick={handleToggleWishlist}
-                            className={`flex items-center justify-center gap-2 font-semibold shadow-sm transition-colors ${
-                                isWishlisted 
-                                    ? 'border-red-500 text-red-500 hover:bg-red-50' 
+                            className={`flex items-center justify-center gap-2 font-semibold shadow-sm transition-colors ${isWishlisted
+                                    ? 'border-red-500 text-red-500 hover:bg-red-50'
                                     : 'border-gray-300 text-gray-700 hover:bg-gray-50'
-                            }`}
+                                }`}
                         >
                             {isWishlisted ? (
                                 <>
-                                    <span className="material-symbols-outlined" style={{fontVariationSettings: '"FILL" 1'}}>favorite</span>
+                                    <span className="material-symbols-outlined" style={{ fontVariationSettings: '"FILL" 1' }}>favorite</span>
                                     Remove from Wishlist
                                 </>
                             ) : (

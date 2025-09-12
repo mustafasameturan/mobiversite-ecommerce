@@ -79,9 +79,7 @@ export function CartProvider({ children }) {
       try {
         const cartData = JSON.parse(savedCart);
         dispatch({ type: 'LOAD_CART', payload: cartData });
-      } catch (error) {
-        console.error('Error loading cart from localStorage:', error);
-      }
+      } catch (error) {}
     }
   }, []);
 
@@ -153,7 +151,7 @@ export function CartProvider({ children }) {
 export function useCart() {
   const context = useContext(CartContext);
   if (!context) {
-    throw new Error('useCart must be used within a CartProvider');
+    return null;
   }
   return context;
 }

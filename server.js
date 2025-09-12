@@ -371,6 +371,147 @@ server.delete('/addresses/:id', (req, res) => {
   }
 })
 
+server.get('/wishlists/user/:userId', (req, res) => {
+  const token = req.headers.authorization?.replace('Bearer ', '')
+  const { userId } = req.params
+  
+  if (!token) {
+    return res.status(401).json({ error: 'Authentication required' })
+  }
+  
+  try {
+    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString())
+    
+    if (payload.exp < Date.now()) {
+      return res.status(401).json({ error: 'Token expired' })
+    }
+    
+    if (payload.userId !== parseInt(userId)) {
+      return res.status(403).json({ error: 'Access denied' })
+    }
+    
+    const db = router.db
+    const userWishlists = db.get('wishlists')
+      .filter({ userId: parseInt(userId) })
+      .orderBy(['createdAt'], ['desc'])
+      .value()
+    
+    // Get product details for each wishlist item
+    const wishlistsWithProducts = userWishlists.map(wishlist => {
+      const product = db.get('products').find({ id: wishlist.productId }).value()
+      return {
+        ...wishlist,
+        product
+      }
+    }).filter(item => item.product)
+    
+    res.json(wishlistsWithProducts)
+  } catch (error) {
+    res.status(401).json({ error: 'Invalid token' })
+  }
+})
+
+server.post('/wishlists', (req, res) => {
+  const token = req.headers.authorization?.replace('Bearer ', '')
+  
+  if (!token) {
+    return res.status(401).json({ error: 'Authentication required' })
+  }
+  
+  try {
+    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString())
+    
+    if (payload.exp < Date.now()) {
+      return res.status(401).json({ error: 'Token expired' })
+    }
+    
+    const db = router.db
+    const user = db.get('users').find({ id: payload.userId }).value()
+    
+    if (!user) {
+      return res.status(401).json({ error: 'User not found' })
+    }
+    
+    const { productId } = req.body
+    
+    if (!productId) {
+      return res.status(400).json({ error: 'Product ID is required' })
+    }
+    
+    // Check if product exists
+    const product = db.get('products').find({ id: parseInt(productId) }).value()
+    if (!product) {
+      return res.status(404).json({ error: 'Product not found' })
+    }
+    
+    // Check if already in wishlist
+    const existingWishlist = db.get('wishlists')
+      .find({ userId: user.id, productId: parseInt(productId) })
+      .value()
+    
+    if (existingWishlist) {
+      return res.status(400).json({ error: 'Product already in wishlist' })
+    }
+    
+    const newWishlist = {
+      id: Date.now(),
+      userId: user.id,
+      productId: parseInt(productId),
+      createdAt: new Date().toISOString()
+    }
+    
+    db.get('wishlists').push(newWishlist).write()
+    
+    res.status(201).json({
+      message: 'Product added to wishlist',
+      wishlist: {
+        ...newWishlist,
+        product
+      }
+    })
+  } catch (error) {
+    res.status(401).json({ error: 'Invalid token' })
+  }
+})
+
+server.delete('/wishlists/:userId/:productId', (req, res) => {
+  const token = req.headers.authorization?.replace('Bearer ', '')
+  const { userId, productId } = req.params
+  
+  if (!token) {
+    return res.status(401).json({ error: 'Authentication required' })
+  }
+  
+  try {
+    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString())
+    
+    if (payload.exp < Date.now()) {
+      return res.status(401).json({ error: 'Token expired' })
+    }
+    
+    if (payload.userId !== parseInt(userId)) {
+      return res.status(403).json({ error: 'Access denied' })
+    }
+    
+    const db = router.db
+    const wishlist = db.get('wishlists')
+      .find({ userId: parseInt(userId), productId: parseInt(productId) })
+      .value()
+    
+    if (!wishlist) {
+      return res.status(404).json({ error: 'Wishlist item not found' })
+    }
+    
+    db.get('wishlists')
+      .remove({ userId: parseInt(userId), productId: parseInt(productId) })
+      .write()
+    
+    res.json({ message: 'Product removed from wishlist' })
+  } catch (error) {
+    res.status(401).json({ error: 'Invalid token' })
+  }
+})
+
 server.use(router)
 
 server.listen(3010, () => {})
