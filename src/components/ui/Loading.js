@@ -11,7 +11,7 @@ export default function Loading() {
                     animationData={loadingAnimation} 
                     loop={true}
                     autoplay={true}
-                    style={{ width: '100%', height: '100%' }}
+                    style={{ width: '18rem', height: '18rem' }}
                 />
             </div>
         </div>

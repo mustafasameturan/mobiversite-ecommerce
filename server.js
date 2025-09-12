@@ -1,19 +1,19 @@
 /*
-    Bu json-server'ın yapabildiklerini arttırmak için oluşturuldu.
-    Klasik auth işlemlerini zenginleştirmek için oluşturuldu.
+    This was created to enhance the capabilities of json-server.
+    This was created to enrich classic authentication operations.
 */
 const jsonServer = require('json-server')
 const server = jsonServer.create()
-// Statik verilerin tutulduğu dosyayı import eder.
+// Static data is imported.
 const router = jsonServer.router('db.json')
 const middlewares = jsonServer.defaults()
-// JWT token işlemlerini simüle edebilmek için yardımcı kütüphane.
+// Helper library to simulate JWT token operations.
 const crypto = require('crypto')
 
 server.use(middlewares)
 server.use(jsonServer.bodyParser)
 
-// JWT token oluşturan fonksiyon
+// Function to generate JWT token
 const generateToken = (userId) => {
   const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64')
   const payload = Buffer.from(JSON.stringify({ 
@@ -25,7 +25,7 @@ const generateToken = (userId) => {
   return `${header}.${payload}.${signature}`
 }
 
-// Email validasyonu yapan fonksiyon
+// Function to validate email
 const isValidEmail = (email) => {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
   return emailRegex.test(email)
@@ -183,7 +183,6 @@ server.put('/auth/profile', (req, res) => {
       return res.status(400).json({ error: 'Invalid email format' })
     }
     
-    // Check if email is already taken by another user
     const existingUser = db.get('users')
       .find({ email: email.toLowerCase().trim() })
       .value()
@@ -192,7 +191,6 @@ server.put('/auth/profile', (req, res) => {
       return res.status(400).json({ error: 'Email is already taken' })
     }
     
-    // Update user
     db.get('users')
       .find({ id: payload.userId })
       .assign({
@@ -216,25 +214,88 @@ server.put('/auth/profile', (req, res) => {
   }
 })
 
-server.get('/products/search', (req, res) => {
-  const { q } = req.query
+server.get('/products/paginated', (req, res) => {
+  const { 
+    page = 1, 
+    limit = 10, 
+    category, 
+    price_lte, 
+    _sort, 
+    _order,
+    q,
+    size,
+    color
+  } = req.query
   
-  if (!q || q.trim() === '') {
-    return res.status(400).json({ 
-      error: 'Search query is required' 
+  const db = router.db
+  let products = db.get('products').value()
+  
+  if (q && q.trim()) {
+    const searchQuery = q.toLowerCase().trim()
+    products = products.filter(product => 
+      product.title.toLowerCase().includes(searchQuery)
+    )
+  }
+  
+  if (category) {
+    products = products.filter(product => product.category === category)
+  }
+  
+  if (price_lte) {
+    products = products.filter(product => product.price <= parseFloat(price_lte))
+  }
+  
+  if (size) {
+    products = products.filter(product => 
+      product.sizes && product.sizes.includes(size)
+    )
+  }
+  
+  if (color) {
+    products = products.filter(product => 
+      product.colors && product.colors.includes(color)
+    )
+  }
+  
+  if (_sort && _order) {
+    products.sort((a, b) => {
+      let aVal = a
+      let bVal = b
+      
+      const sortPath = _sort.split('.')
+      for (const key of sortPath) {
+        aVal = aVal[key]
+        bVal = bVal[key]
+      }
+      
+      if (_order === 'desc') {
+        return bVal - aVal
+      } else {
+        return aVal - bVal
+      }
     })
   }
   
-  const db = router.db
-  const allProducts = db.get('products').value()
+  const pageNum = parseInt(page)
+  const limitNum = parseInt(limit)
+  const startIndex = (pageNum - 1) * limitNum
+  const endIndex = startIndex + limitNum
   
-  const searchQuery = q.toLowerCase().trim()
+  const paginatedProducts = products.slice(startIndex, endIndex)
+  const totalProducts = products.length
+  const totalPages = Math.ceil(totalProducts / limitNum)
+  const hasMore = pageNum < totalPages
   
-  const filteredProducts = allProducts.filter(product => 
-    product.title.toLowerCase().includes(searchQuery)
-  )
-  
-  res.json(filteredProducts)
+  res.json({
+    products: paginatedProducts,
+    pagination: {
+      currentPage: pageNum,
+      totalPages,
+      totalProducts,
+      hasMore,
+      limit: limitNum
+    }
+  })
 })
 
 server.post('/orders', (req, res) => {
@@ -346,7 +407,6 @@ server.get('/orders/:orderId', (req, res) => {
       return res.status(404).json({ error: 'Order not found' })
     }
     
-    // Check if order belongs to the authenticated user
     if (order.userId !== payload.userId) {
       return res.status(403).json({ error: 'Access denied' })
     }
@@ -535,13 +595,11 @@ server.post('/wishlists', (req, res) => {
       return res.status(400).json({ error: 'Product ID is required' })
     }
     
-    // Check if product exists
     const product = db.get('products').find({ id: parseInt(productId) }).value()
     if (!product) {
       return res.status(404).json({ error: 'Product not found' })
     }
     
-    // Check if already in wishlist
     const existingWishlist = db.get('wishlists')
       .find({ userId: user.id, productId: parseInt(productId) })
       .value()
@@ -607,6 +665,24 @@ server.delete('/wishlists/:userId/:productId', (req, res) => {
   } catch (error) {
     res.status(401).json({ error: 'Invalid token' })
   }
+})
+
+server.get('/products/sizes', (req, res) => {
+  const db = router.db
+  const products = db.get('products').value()
+  
+  const allSizes = products.reduce((sizes, product) => {
+    if (product.sizes && Array.isArray(product.sizes)) {
+      product.sizes.forEach(size => {
+        if (!sizes.includes(size)) {
+          sizes.push(size)
+        }
+      })
+    }
+    return sizes
+  }, [])
+  
+  res.json({ sizes: allSizes })
 })
 
 server.use(router)

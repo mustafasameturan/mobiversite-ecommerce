@@ -2,7 +2,7 @@
 const nextConfig = {
     devIndicators: false,
     images: {
-        domains: ['fakestoreapi.com']
+        domains: ['fakestoreapi.com', 'res.cloudinary.com']
     }
 };
 

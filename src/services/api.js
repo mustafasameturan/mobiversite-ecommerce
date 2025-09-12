@@ -1,3 +1,16 @@
+/**
+ * API Service Module
+ * 
+ * This module is used to manage API requests throughout the application.
+ * Creates an Axios-based HTTP client and provides JWT token-based authentication.
+ * 
+ * Features:
+ * - Server-side and client-side cookie reading support
+ * - Automatic JWT token addition (Authorization header)
+ * - RESTful API methods (GET, POST, PUT, PATCH, DELETE)
+ * - Error handling and response transformation
+ * - Environment-based base URL configuration
+ */
 import axios from 'axios';
 import { headers } from 'next/headers';
 

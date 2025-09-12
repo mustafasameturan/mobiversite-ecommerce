@@ -17,9 +17,46 @@ const sortMapping = {
     'Price: High to Low': { field: 'price', order: 'desc' }
 }
 
-export async function getProducts(filters = {}) {
+export async function getProductById(id) {
+    try {
+        const product = await api.get(`/products/${id}`)
+
+        return {
+            success: true,
+            product
+        }
+    } catch (error) {
+        return {
+            success: false,
+            error: error.response?.data?.error || 'Product not found',
+            product: null
+        }
+    }
+}
+
+
+export async function getFeaturedProducts() {
+    try {
+        const products = await api.get('/products?featured=true')
+
+        return {
+            success: true,
+            products: products || []
+        }
+    } catch (error) {
+        return {
+            success: false,
+            error: error.response?.data?.error || 'Failed to fetch featured products',
+            products: []
+        }
+    }
+}
+
+export async function getProductsPaginated(page = 1, limit = 9, filters = {}) {
     try {
         const queryParams = new URLSearchParams()
+        queryParams.append('page', page)
+        queryParams.append('limit', limit)
 
         if (filters.category && filters.category !== 'All Categories') {
             const mappedCategory = categoryMapping[filters.category]
@@ -38,115 +75,102 @@ export async function getProducts(filters = {}) {
             queryParams.append('_order', order)
         }
 
-        const url = `/products${queryParams.toString() ? `?${queryParams.toString()}` : ''}`
-        let products = await api.get(url)
-
         if (filters.selectedSize) {
-            products = products.filter(product =>
-                product.sizes && product.sizes.includes(filters.selectedSize)
-            )
+            queryParams.append('size', filters.selectedSize)
         }
 
         if (filters.selectedColor) {
-            products = products.filter(product =>
-                product.colors && product.colors.includes(filters.selectedColor)
-            )
+            queryParams.append('color', filters.selectedColor)
         }
+
+        const url = `/products/paginated?${queryParams.toString()}`
+        const response = await api.get(url)
+
+        const products = response.products || []
 
         return {
             success: true,
-            products: products || []
+            products,
+            pagination: response.pagination
         }
     } catch (error) {
         return {
             success: false,
             error: error.response?.data?.error || 'Failed to fetch products',
-            products: []
+            products: [],
+            pagination: null
         }
     }
 }
 
-export async function getProductById(id) {
+export async function searchProductsPaginated(query, page = 1, limit = 10, filters = {}) {
     try {
-        const product = await api.get(`/products/${id}`)
-
-        return {
-            success: true,
-            product
-        }
-    } catch (error) {
-        return {
-            success: false,
-            error: error.response?.data?.error || 'Product not found',
-            product: null
-        }
-    }
-}
-
-export async function searchProducts(query, filters = {}) {
-    try {
-        let products = []
-
+        const queryParams = new URLSearchParams()
+        queryParams.append('page', page)
+        queryParams.append('limit', limit)
+        
         if (query && query.trim()) {
-            products = await api.get(`/products/search?q=${encodeURIComponent(query.trim())}`)
-        } else {
-            const queryParams = new URLSearchParams()
+            queryParams.append('q', query.trim())
+        }
 
-            if (filters.category && filters.category !== 'All Categories') {
-                const mappedCategory = categoryMapping[filters.category]
-                if (mappedCategory) {
-                    queryParams.append('category', mappedCategory)
-                }
+        if (filters.category && filters.category !== 'All Categories') {
+            const mappedCategory = categoryMapping[filters.category]
+            if (mappedCategory) {
+                queryParams.append('category', mappedCategory)
             }
+        }
 
-            if (filters.sort && sortMapping[filters.sort]) {
-                const { field, order } = sortMapping[filters.sort]
-                queryParams.append('_sort', field)
-                queryParams.append('_order', order)
-            }
+        if (filters.priceRange && filters.priceRange > 0) {
+            queryParams.append('price_lte', filters.priceRange)
+        }
 
-            const url = `/products${queryParams.toString() ? `?${queryParams.toString()}` : ''}`
-            products = await api.get(url)
+        if (filters.sort && sortMapping[filters.sort]) {
+            const { field, order } = sortMapping[filters.sort]
+            queryParams.append('_sort', field)
+            queryParams.append('_order', order)
         }
 
         if (filters.selectedSize) {
-            products = products.filter(product =>
-                product.sizes && product.sizes.includes(filters.selectedSize)
-            )
+            queryParams.append('size', filters.selectedSize)
         }
 
         if (filters.selectedColor) {
-            products = products.filter(product =>
-                product.colors && product.colors.includes(filters.selectedColor)
-            )
+            queryParams.append('color', filters.selectedColor)
         }
+
+        const url = `/products/paginated?${queryParams.toString()}`
+        const response = await api.get(url)
+
+        const products = response.products || []
 
         return {
             success: true,
-            products: products || []
+            products,
+            pagination: response.pagination
         }
     } catch (error) {
         return {
             success: false,
             error: error.response?.data?.error || 'Failed to search products',
-            products: []
+            products: [],
+            pagination: null
         }
     }
 }
 
-export async function getFeaturedProducts() {
+export async function getSizes() {
     try {
-        const products = await api.get('/products?featured=true')
-
+        const response = await api.get('/products/sizes')
+        
         return {
             success: true,
-            products: products || []
+            sizes: response.sizes || []
         }
     } catch (error) {
         return {
             success: false,
-            error: error.response?.data?.error || 'Failed to fetch featured products',
-            products: []
+            error: error.response?.data?.error || 'Failed to fetch sizes',
+            sizes: []
         }
     }
 }

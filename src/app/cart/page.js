@@ -10,6 +10,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
+import Lottie from 'lottie-react';
+import shoppingAnimation from '@/../../public/animations/shopping.json';
 
 export default function Cart() {
 
@@ -68,8 +70,8 @@ export default function Cart() {
             {items.length === 0 ? (
                 <div className="text-center py-12 sm:py-16">
                     <div className="mx-auto max-w-md">
-                        <div className="mx-auto text-gray-400 mb-4 sm:mb-6">
-                            <span className="material-symbols-outlined text-[120px] sm:text-[240px]">shopping_cart</span>
+                        <div className="mx-auto mb-4 sm:mb-6 w-48 h-48 sm:w-64 sm:h-64">
+                            <Lottie animationData={shoppingAnimation} loop={true} />
                         </div>
                         <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-2">Your cart is empty</h2>
                         <p className="text-sm sm:text-base text-gray-600 mb-6 sm:mb-8 px-4">

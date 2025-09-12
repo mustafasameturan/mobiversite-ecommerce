@@ -1,10 +1,13 @@
 import { NextResponse } from 'next/server'
 
+// Next.js middleware for authentication and route protection
+// This middleware checks if the requested route requires authentication
+// and validates the JWT token from cookies before allowing access
 export function middleware(request) {
     const { pathname } = request.nextUrl
 
     const protectedPaths = ['/profile', '/wishlist']
-    const apiProtectedPaths = ['/api/orders']
+    const apiProtectedPaths = ['/orders/user/:userId', '/orders/:orderId', '/addresses/user/:userId', '/addresses']
     
     const isProtectedPage = protectedPaths.some(path => pathname.startsWith(path))
     const isProtectedAPI = apiProtectedPaths.some(path => pathname.startsWith(path))
@@ -38,7 +41,9 @@ export const config = {
         '/profile/(.*)',
         '/wishlist',
         '/wishlist/(.*)',
-        '/api/orders',
-        '/api/orders/(.*)',
+        '/orders/user/:userId',
+        '/orders/:orderId',
+        '/addresses/user/:userId',
+        '/addresses',
     ],
 }

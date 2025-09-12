@@ -135,14 +135,14 @@ export default function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {loading ? (
               Array.from({ length: 3 }).map((_, index) => (
-                <div key={index} className="animate-pulse">
-                  <div className="bg-white rounded-lg shadow-md overflow-hidden">
-                    <div className="h-64 bg-gray-200"></div>
-                    <div className="p-4">
-                      <div className="h-4 bg-gray-200 rounded mb-2"></div>
-                      <div className="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
-                      <div className="h-6 bg-gray-200 rounded w-1/2"></div>
-                    </div>
+                <div key={index} className="animate-pulse bg-white p-4 rounded-lg shadow-sm">
+                  <div className="bg-gray-200 aspect-square rounded-lg mb-4"></div>
+                  <div className="bg-gray-200 h-4 rounded mb-2"></div>
+                  <div className="bg-gray-200 h-4 rounded w-3/4 mb-2"></div>
+                  <div className="bg-gray-200 h-6 rounded w-1/2 mb-2"></div>
+                  <div className="flex justify-between items-center">
+                    <div className="bg-gray-200 h-5 rounded w-1/3"></div>
+                    <div className="bg-gray-200 h-8 rounded w-20"></div>
                   </div>
                 </div>
               ))

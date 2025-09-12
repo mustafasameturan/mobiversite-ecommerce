@@ -56,7 +56,6 @@ export function WishlistProvider({ children }) {
   const { user, isAuthenticated } = useAuth();
   const router = useRouter();
 
-  // Load user's wishlist when user changes
   useEffect(() => {
     if (isAuthenticated && user?.id) {
       loadWishlist();
@@ -84,7 +83,6 @@ export function WishlistProvider({ children }) {
   };
 
   const addItemToWishlist = async (product) => {
-    // Check if user is authenticated
     if (!isAuthenticated) {
       toast.error('Please login to add items to wishlist');
       router.push('/auth/login');
@@ -95,7 +93,6 @@ export function WishlistProvider({ children }) {
       const result = await addToWishlist(product.id);
       
       if (result.success) {
-        // Add to local state
         const newWishlistItem = {
           ...result.wishlist,
           product
@@ -131,7 +128,6 @@ export function WishlistProvider({ children }) {
       const result = await removeFromWishlist(user.id, product.id);
       
       if (result.success) {
-        // Remove from local state
         dispatch({ type: 'REMOVE_ITEM', payload: { productId: product.id } });
         
         toast.success(`${product.title} removed from wishlist`, {

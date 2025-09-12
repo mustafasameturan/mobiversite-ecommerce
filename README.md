@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Mobiversite E-commerce Project ( [https://mobiversite.mustafasamet.me](https://mobiversite.mustafasamet.me) )
 
-## Getting Started
+## Run the Project
 
-First, run the development server:
+1. **Install dependencies:**
+
+```bash
+npm install
+```
+
+2. **Start JSON Server (Port 3010):**
+
+```bash
+npm run json-server
+```
+
+3. **Start Next.js app (Port 3000):**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. **Access the Project:**
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+* Live app: [https://mobiversite.mustafasamet.me](https://mobiversite.mustafasamet.me)
+* Live JSON API: [https://mobiversite.server-mst.com.tr](https://mobiversite.server-mst.com.tr)
+* Local app: [http://localhost:3000](http://localhost:3000)
+* Local JSON API: [http://localhost:3010](http://localhost:3010)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Design Decisions & Trade-offs
 
-## Learn More
+I built a simple and clean design.
+To make the design smoother and more user-friendly, I used **react-hot-toast** for notifications.
+I added **Lottie animations** for more interaction.
+Besides the requirements, I added product filtering, search, and infinite scroll pagination on the products page.
 
-To learn more about Next.js, take a look at the following resources:
+## Explanations
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+#### Authentication Implementation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+* When the user logs in, a JWT token is created and stored in a cookie.
+* Next.js **middleware.js** checks the token on every request.
+* Protected pages (/profile, /wishlist) redirect to login if the token is missing.
+* User info is shared across the app with **AuthContext**.
 
-## Deploy on Vercel
+#### State Management Implementation
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+* I used **React Context API** with 3 contexts: AuthContext, CartContext, WishlistContext.
+* The cart is managed with **useReducer** for complex state logic.
+* Cart data is saved to **localStorage** and restored after refresh.
+* On login, the "remember me" option saves the user’s email in localStorage.
+* Product filters update state immutably using spread, filter, and map.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+#### API Communication Implementation
+
+* All API requests are made with **Axios**.
+* Base URL and defaults are managed in one place.
+* Token is automatically added to the Authorization header.
+* Server components read the token from cookies, client components from `document.cookie`.
+* Error handling and response transformations are centralized.
+
+## Extras
+
+* User registration flow.
+* "Remember me" feature.
+* Product filtering, search, and pagination.
+* Order creation simulation.
+* Address management.
