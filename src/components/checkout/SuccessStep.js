@@ -1,6 +1,6 @@
 'use client';
 
-import successAnimation from '@/assets/lottie/success.json';
+import successAnimation from '/public/animations/success.json';
 import Lottie from 'lottie-react';
 
 export default function SuccessStep({ orderData }) {

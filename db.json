@@ -531,6 +531,20 @@
       "totalAmount": 1833.8600000000001,
       "status": "completed",
       "date": "2025-09-11T21:22:46.458Z"
+    },
+    {
+      "id": 1757651569073,
+      "userId": 1757605500866,
+      "items": [
+        {
+          "title": "John Hardy Women's Legends Naga Gold & Silver Dragon Station Chain Bracelet",
+          "price": 695,
+          "quantity": 2
+        }
+      ],
+      "totalAmount": 1390,
+      "status": "completed",
+      "date": "2025-09-12T04:32:49.073Z"
     }
   ]
 }

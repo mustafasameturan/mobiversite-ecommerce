@@ -3,6 +3,7 @@
 import Button from '@/components/ui/Button';
 import QuantityInput from '@/components/ui/QuantityInput';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { use, useEffect, useState } from 'react';
 import { handleGetProductById } from '../client-actions';
@@ -72,7 +73,14 @@ export default function ProductDetail({ params }) {
     }
 
     return (
-        <>
+        <div className="max-w-7xl mx-auto px-4 sm:px-0">
+            <div className="mb-6 sm:mb-8">
+                <p className="text-sm text-gray-500">
+                    <Link className="hover:text-blue-600" href="/products">Products</Link>
+                    <span className="mx-2">/</span>
+                    <span className="text-slate-900">Product Detail</span>
+                </p>
+            </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
                 <div className="relative w-full bg-white rounded-lg overflow-hidden shadow-sm border border-gray-100">
                     <div className="relative w-full aspect-square">
@@ -89,7 +97,7 @@ export default function ProductDetail({ params }) {
                 <div className="flex flex-col gap-6">
                     <div>
                         <p className="text-sm font-medium text-gray-500 capitalize">{product.category}</p>
-                        <h1 className="text-4xl font-bold text-gray-900 mt-1">{product.title}</h1>
+                        <h2 className="text-4xl font-bold text-gray-900 mt-1">{product.title}</h2>
                         <p className="text-3xl font-semibold text-gray-800 mt-4">${product.price}</p>
                         <div className="flex items-center gap-2 mt-2">
                             <div className="flex items-center gap-1">
@@ -142,6 +150,6 @@ export default function ProductDetail({ params }) {
                     </div>
                 </div>
             </div>
-        </>
+        </div>
     );
 }
